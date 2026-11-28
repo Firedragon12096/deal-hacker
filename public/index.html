@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Deal Hacker</title>
+<meta name="description" content="Black-and-purple hacker-terminal deals, fidget sounds and arcade games with a shared Top Hackers leaderboard.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#05020c; --panel:#0d0620; --panel2:#140a2e; --line:#3b1d6e;
+  --purple:#a855f7; --violet:#7c3aed; --green:#4ade80; --text:#ede9fe; --muted:#b8a8d9;
+  --pink:#f472b6; --cyan:#22d3ee; --gold:#fbbf24; --red:#f87171;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;overflow-x:hidden;max-width:100vw;}
+button{font-family:inherit;cursor:pointer;}
+#splash{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0;}
+/* ---------- BOOT INTRO ---------- */
+#boot{position:fixed;inset:0;background:#030109;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
+#bootInner{width:100%;max-width:560px;margin:auto;}
+#bootTerm{min-height:180px;color:var(--green);font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;}
+#bootLogo{font-size:clamp(34px,10.5vw,72px);font-weight:900;letter-spacing:1px;white-space:nowrap;max-width:100%;color:#e9d5ff;text-shadow:0 0 18px var(--purple),0 0 46px var(--violet);margin:10px 0 2px;}
+#bootTag{color:var(--muted);letter-spacing:3px;font-size:clamp(10px,3vw,13px);margin-bottom:14px;}
+#jackIn{display:none;width:100%;padding:16px;font-size:18px;font-weight:800;letter-spacing:3px;color:#05020c;background:linear-gradient(90deg,var(--green),var(--cyan));border:none;border-radius:10px;box-shadow:0 0 24px rgba(74,222,128,.5);}
+#skipBoot{display:block;margin:12px auto 0;background:none;border:none;color:var(--muted);font-size:12px;letter-spacing:2px;text-decoration:underline;}
+/* ---------- HEADER / NAV ---------- */
+header{padding:14px 14px 6px;text-align:center;}
+#logo{font-size:clamp(26px,8vw,40px);font-weight:900;letter-spacing:1px;color:#e9d5ff;text-shadow:0 0 14px var(--purple);white-space:nowrap;}
+#tagline{color:var(--muted);font-size:11px;letter-spacing:3px;margin-top:2px;}
+.topRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.pillBtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:1px;}
+.pillBtn:active{transform:scale(.96);}
+#buckets{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px 4px;max-width:760px;margin:0 auto;}
+.bucket{padding:16px 8px;font-size:clamp(15px,4.5vw,20px);font-weight:900;letter-spacing:2px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--muted);}
+.bucket.active[data-bucket="deals"]{color:#05020c;background:linear-gradient(135deg,var(--green),#22c55e);border-color:var(--green);box-shadow:0 0 20px rgba(74,222,128,.45);}
+.bucket.active[data-bucket="games"]{color:#05020c;background:linear-gradient(135deg,#f472b6,#a855f7);border-color:#f472b6;box-shadow:0 0 20px rgba(244,114,182,.45);}
+#subnav{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;max-width:760px;margin:0 auto;scrollbar-width:none;}
+#subnav::-webkit-scrollbar{display:none;}
+.subtab{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12px;letter-spacing:1px;font-weight:700;}
+.subtab.active{color:#fff;border-color:var(--accent,#a855f7);background:var(--panel2);box-shadow:0 0 12px var(--accent,#a855f7);}
+main{max-width:760px;margin:0 auto;padding:4px 14px 30px;}
+/* ---------- PRICE FILTER ---------- */
+#priceBar{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 2px;}
+.priceBtn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px;}
+.priceBtn.active{color:#05020c;background:var(--gold);border-color:var(--gold);}
+/* ---------- DEAL CARDS ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px;}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr;}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px;position:relative;overflow:hidden;animation:cardIn .35s ease both;}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.card .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.badge{font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 8px;border-radius:999px;border:1px solid;}
+.badge.online{color:var(--green);border-color:var(--green);}
+.badge.inperson{color:var(--gold);border-color:var(--gold);}
+.badge.off{color:var(--red);border-color:var(--red);}
+.card h3{margin:0 0 6px;font-size:16px;line-height:1.35;overflow-wrap:anywhere;}
+.card .priceRow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0;}
+.card .price{font-size:30px;font-weight:900;color:var(--green);text-shadow:0 0 10px rgba(74,222,128,.4);}
+.card .was{color:var(--muted);text-decoration:line-through;font-size:13px;}
+.card .forLine{color:#d8b4fe;font-size:13px;line-height:1.5;overflow-wrap:anywhere;}
+.card .forLine b{color:var(--purple);letter-spacing:1px;}
+.card .storeLine{color:var(--muted);font-size:12px;margin-top:6px;overflow-wrap:anywhere;}
+.card .note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:6px;overflow-wrap:anywhere;}
+.emptyNote{color:var(--muted);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:12px;margin-top:12px;font-size:13px;line-height:1.6;}
+.sectionHead{margin:18px 0 2px;font-size:15px;letter-spacing:2px;color:#e9d5ff;}
+.sectionSub{color:var(--muted);font-size:12px;line-height:1.6;}
+/* ---------- UPCOMING ---------- */
+#upcoming{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:16px;background:radial-gradient(120% 160% at 50% 0%,#1e0b45,#0d0620);}
+#upcoming h2{margin:0 0 4px;font-size:15px;letter-spacing:2px;color:var(--cyan);}
+#countdown{font-size:clamp(28px,9vw,44px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 16px var(--cyan);text-align:center;margin:8px 0 2px;font-variant-numeric:tabular-nums;}
+.cdLabels{display:flex;justify-content:center;gap:clamp(14px,6vw,34px);color:var(--muted);font-size:10px;letter-spacing:3px;}
+/* ---------- GAMES HUB ---------- */
+.gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.gameCard{padding:18px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--text);text-align:left;}
+.gameCard .gi{font-size:26px;}
+.gameCard .gt{font-weight:900;letter-spacing:1px;margin-top:8px;font-size:14px;}
+.gameCard .gd{color:var(--muted);font-size:11px;line-height:1.5;margin-top:4px;}
+.gameCard.standby{border-style:dashed;opacity:.65;cursor:default;}
+.panel{display:none;margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);}
+.panel.open{display:block;}
+.panel h3{margin:0 0 6px;letter-spacing:2px;font-size:15px;}
+.panel .sub{color:var(--muted);font-size:12px;line-height:1.6;}
+.bigBtn{padding:12px 18px;border-radius:10px;border:none;font-weight:900;letter-spacing:2px;font-size:14px;color:#05020c;background:linear-gradient(90deg,var(--purple),#c084fc);margin:8px 6px 8px 0;}
+.bigBtn.alt{background:linear-gradient(90deg,var(--cyan),#67e8f9);}
+.bigBtn:active{transform:scale(.97);}
+.statRow{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;letter-spacing:1px;margin:8px 0;}
+.statRow b{color:#fff;}
+/* pads */
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.pad{height:92px;border-radius:14px;border:2px solid;font-size:13px;font-weight:900;letter-spacing:1px;color:#fff;background:#0a0518;transition:transform .06s;}
+.pad:active{transform:scale(.96);}
+.pad.lit{filter:brightness(2.1);box-shadow:0 0 26px currentColor;}
+.fidgetPads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.fidgetPads .pad{height:64px;font-size:10px;}
+input[type=range]{width:100%;accent-color:var(--purple);margin:10px 0;}
+/* rhythm */
+#highway{position:relative;height:300px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#070313,#0d0620);margin-top:10px;}
+.lane{position:absolute;top:0;bottom:0;width:25%;border-right:1px dashed #2a1654;}
+.lane:last-child{border-right:none;}
+#hitLine{position:absolute;left:0;right:0;bottom:52px;height:3px;background:var(--gold);box-shadow:0 0 12px var(--gold);}
+.rnote{position:absolute;width:62%;left:19%;height:26px;border-radius:999px;border:2px solid #fff;}
+#judge{position:absolute;top:8px;left:0;right:0;text-align:center;font-weight:900;font-size:20px;letter-spacing:3px;pointer-events:none;text-shadow:0 0 12px currentColor;}
+.laneBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
+.laneBtn{height:52px;border-radius:10px;border:2px solid;font-weight:900;color:#fff;background:#0a0518;}
+.laneBtn:active,.laneBtn.lit{filter:brightness(2);}
+/* leaderboard */
+.lbTable{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;}
+.lbTable td,.lbTable th{padding:7px 6px;border-bottom:1px solid #241145;text-align:left;}
+.lbTable .rank{color:var(--gold);font-weight:900;width:34px;}
+.lbTable .ini{font-weight:900;letter-spacing:2px;}
+.lbEmpty{color:var(--muted);font-size:12px;padding:10px 0;}
+#lbForm{display:none;margin-top:12px;border:1px dashed var(--gold);border-radius:12px;padding:12px;}
+#lbForm input{width:110px;padding:10px;font-size:20px;letter-spacing:6px;text-transform:uppercase;background:#05020c;color:var(--gold);border:1px solid var(--gold);border-radius:8px;font-family:inherit;text-align:center;}
+footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;line-height:1.7;}
+.view{display:none;} .view.open{display:block;}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--panel2);border:1px solid var(--purple);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;z-index:80;transition:transform .3s;max-width:92vw;text-align:center;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div id="splash"></div>
+
+<!-- BOOT INTRO -->
+<div id="boot">
+  <div id="bootInner">
+    <div id="bootTerm"></div>
+    <div id="bootLogo">DEAL_HACKER</div>
+    <div id="bootTag">// UNDERGROUND DEALS TERMINAL</div>
+    <button id="jackIn">▶ JACK IN</button>
+    <button id="skipBoot">skip intro</button>
+  </div>
+</div>
+
+<header>
+  <div id="logo">DEAL_HACKER</div>
+  <div id="tagline">// DEALS · FIDGET · HACKER GAMES</div>
+  <div class="topRow">
+    <button class="pillBtn" id="soundToggle">🔊 SOUND: ON</button>
+    <button class="pillBtn" id="installBtn" style="display:none">⬇ INSTALL APP</button>
+  </div>
+</header>
+
+<nav id="buckets">
+  <button class="bucket active" data-bucket="deals">💲 DEALS</button>
+  <button class="bucket" data-bucket="games">🎮 HACKER GAMES</button>
+</nav>
+<nav id="subnav"></nav>
+
+<main>
+  <!-- DEALS -->
+  <section id="view-deals" class="view open">
+    <div id="priceBar"></div>
+    <div id="dealArea"></div>
+    <div id="upcoming">
+      <h2>⏳ UPCOMING // WHAT'S NEXT</h2>
+      <div class="sectionSub">Next big drop: <b style="color:#fff">CYBER MONDAY</b> — Mon Nov 30, 2026, 12:00 AM CT</div>
+      <div id="countdown">--:--:--:--</div>
+      <div class="cdLabels"><span>DAYS</span><span>HRS</span><span>MIN</span><span>SEC</span></div>
+      <div id="upcomingList"></div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="view-games" class="view">
+    <div class="sectionHead">// SELECT YOUR EXPLOIT</div>
+    <div class="sectionSub">Arcade hub — new games drop into this grid as they're built.</div>
+    <div class="gameGrid" id="gameGrid"></div>
+
+    <div class="panel" id="panel-fidget">
+      <h3>🎛️ FIDGET DECK</h3>
+      <div class="sub">Every category sound as a tappable pad. Every tap splashes color. Go on, mash it.</div>
+      <div class="fidgetPads" id="fidgetPads"></div>
+      <label class="sub">PITCH <span id="pitchVal">1.0×</span></label>
+      <input type="range" id="pitchSlider" min="0.5" max="2" step="0.1" value="1">
+      <button class="bigBtn" id="chaosBtn">🌀 CHAOS MODE</button>
+      <button class="bigBtn alt" id="jingleBtn2">♪ RANDOM JINGLE</button>
+    </div>
+
+    <div class="panel" id="panel-memory">
+      <h3>🧠 SEQUENCE BREACH</h3>
+      <div class="sub">The mainframe flashes an access code. Tap it back in order. One wrong node and the trace burns you.</div>
+      <div class="statRow"><span>ROUND <b id="memRound">–</b></span><span>BEST <b id="memBest">0</b></span><span id="memStatus">Press START BREACH.</span></div>
+      <div class="pads" id="memPads"></div>
+      <button class="bigBtn" id="memStart">▶ START BREACH</button>
+    </div>
+
+    <div class="panel" id="panel-rhythm">
+      <h3>🎸 RHYTHM BREACH</h3>
+      <div class="sub">Data packets fall down four lanes. Tap the lane the moment a packet crosses the gold firewall line. PERFECT 300 · GOOD 100 · MISS breaks your combo.</div>
+      <div class="statRow"><span>SCORE <b id="rScore">0</b></span><span>COMBO <b id="rCombo">0</b></span><span>PERFECT <b id="rPerfect">0</b></span><span>GOOD <b id="rGood">0</b></span><span>MISS <b id="rMiss">0</b></span><span id="rStatus">Press START THE TRACK.</span></div>
+      <div id="highway"><div id="judge"></div><div id="hitLine"></div></div>
+      <div class="laneBtns" id="laneBtns"></div>
+      <button class="bigBtn" id="rStart">▶ START THE TRACK</button>
+      <button class="bigBtn alt" id="rStop">■ STOP</button>
+    </div>
+
+    <div class="panel" id="panel-free">
+      <h3>👆 FREE JACK-IN</h3>
+      <div class="sub">No rules, no score. Just lights and noises.</div>
+      <div class="pads" id="freePads"></div>
+    </div>
+
+    <div class="panel" id="panel-lightshow">
+      <h3>🌈 SIGNAL LIGHT SHOW</h3>
+      <div class="sub">A random synth jingle drops, pads flash note-for-note. Never the same song twice in a row.</div>
+      <div class="statRow"><span id="showStatus">Press START THE SHOW.</span></div>
+      <div class="pads" id="showPads"></div>
+      <button class="bigBtn" id="showStart">▶ START THE SHOW</button>
+      <button class="bigBtn alt" id="showShuffle">🔀 SHUFFLE SONG</button>
+      <button class="bigBtn" id="showStop">■ STOP</button>
+    </div>
+
+    <div class="panel open" id="panel-board">
+      <h3>🏆 TOP HACKERS // HALL OF HACKERS</h3>
+      <div class="sub">One shared board for everyone who visits this site. Land a Top 10 score in Sequence Breach or Rhythm Breach and punch in your initials, arcade style.</div>
+      <div class="sectionHead" style="font-size:13px">SEQUENCE BREACH — TOP 10</div>
+      <div id="lbMemory"></div>
+      <div class="sectionHead" style="font-size:13px">RHYTHM BREACH — TOP 10</div>
+      <div id="lbRhythm"></div>
+      <div id="lbForm">
+        <div style="color:var(--gold);font-weight:900;letter-spacing:2px">★ NEW HIGH SCORE ★</div>
+        <div class="sub" id="lbFormText"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="lbInitials" maxlength="3" placeholder="AAA" autocomplete="off">
+          <button class="bigBtn" id="lbSubmit" style="margin:0">POST SCORE</button>
+          <button class="pillBtn" id="lbCancel">skip</button>
+        </div>
+      </div>
+      <button class="pillBtn" id="lbRefresh" style="margin-top:10px">↻ REFRESH BOARD</button>
+    </div>
+  </section>
+</main>
+
+<footer>DEAL_HACKER // sample launch data — check the store for live prices<br>in-person deals: Omaha, Nebraska only · online deals: anywhere</footer>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ================= AUDIO (all synthesized, no files) ================= */
+let actx = null, soundOn = true, pitchMult = 1;
+function ac(){ if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); return actx; }
+function tone(freq, dur=0.15, type='square', vol=0.12, when=0, slideTo=null){
+  if(!soundOn) return;
+  try{
+    const c = ac(), t = c.currentTime + when;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq*pitchMult, t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo*pitchMult, t+dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+0.02);
+  }catch(e){}
+}
+const CAT_SOUNDS = {
+  feed:      {color:'#4ade80', fn:()=>{tone(660,.09);tone(880,.12,'square',.12,.08);}},
+  tech:      {color:'#818cf8', fn:()=>{tone(520,.08,'square');tone(780,.08,'square',.12,.07);tone(1040,.1,'square',.12,.14);}},
+  gaming:    {color:'#4ade80', fn:()=>{tone(392,.08);tone(523,.08,'square',.12,.07);tone(659,.08,'square',.12,.14);tone(784,.14,'square',.12,.21);}},
+  home:      {color:'#fbbf24', fn:()=>{tone(440,.12,'triangle',.14);tone(554,.16,'triangle',.14,.1);}},
+  accessories:{color:'#f472b6', fn:()=>{[1046,1318,1568].forEach((f,i)=>tone(f,.09,'sine',.13,i*.06));}},
+  girls:     {color:'#e879f9', fn:()=>{[1318,1568,2093,1760].forEach((f,i)=>tone(f,.1,'sine',.12,i*.07));}},
+  guys:      {color:'#60a5fa', fn:()=>{tone(196,.14,'sawtooth',.1);tone(147,.18,'sawtooth',.1,.1);}},
+  food:      {color:'#fb923c', fn:()=>{tone(880,.1,'triangle',.15);tone(1174,.16,'triangle',.15,.1);}},
+  intel:     {color:'#22d3ee', fn:()=>{tone(1200,.25,'sine',.1,0,300);}},
+  threads:   {color:'#c084fc', fn:()=>{tone(700,.07,'triangle',.12,0,980);tone(980,.1,'triangle',.12,.08,620);}},
+  fidget:    {color:'#f472b6', fn:()=>{[523,659,784].forEach((f,i)=>tone(f,.09,'square',.12,i*.05));}},
+  game:      {color:'#a3e635', fn:()=>{[262,392,523,659].forEach((f,i)=>tone(f,.09,'square',.12,i*.06));}}
+};
+function playCat(cat){ const s = CAT_SOUNDS[cat] || CAT_SOUNDS.feed; s.fn(); }
+function splash(color){
+  const el = document.getElementById('splash');
+  el.style.background = `radial-gradient(circle at 50% 40%, ${color}55, transparent 70%)`;
+  el.style.transition = 'none'; el.style.opacity = '1';
+  requestAnimationFrame(()=>{ el.style.transition = 'opacity .45s'; el.style.opacity = '0'; });
+}
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
+
+/* ================= DEAL DATA (sample launch data) ================= */
+const DEALS = [
+ {t:'Razer BlackShark V2 X headset (Xbox version)', p:29.98, was:49.99, store:'Walmart', cats:['feed','tech','gaming'], sub:'HEADSET / AUDIO · IN TECH', for:'a wired gaming headset with memory-foam cushions — easy on the top of your head', type:'ONLINE'},
+ {t:'Sony INZONE H9 wireless gaming headset', p:138, was:330, store:'Amazon', cats:['feed','tech','gaming'], sub:'HEADSET / AUDIO · IN TECH', for:'noise-cancelling wireless gaming audio', type:'ONLINE'},
+ {t:'TCL 55" 4K Roku Smart TV', p:168, was:279.99, store:'Walmart', cats:['feed','tech'], sub:'TV · IN TECH', for:'a big 55-inch 4K TV for your room or living room', type:'ONLINE'},
+ {t:'Insignia 55" Class F50 Fire TV 4K', p:169.99, was:299.99, store:'Best Buy', cats:['feed','tech'], sub:'TV · IN TECH', for:'a 55-inch 4K smart TV with Fire TV built in', type:'ONLINE'},
+ {t:'LEGO Star Wars set — build & display', p:49.99, was:69.99, store:'Target', cats:['tech','gaming'], sub:'TOYS — THE REST, IN TECH', for:'a LEGO build for Star Wars fans and collectors', type:'ONLINE'},
+ {t:'Mini drone with camera', p:39.99, was:89.99, store:'Amazon', cats:['tech'], sub:'TOYS — THE REST, IN TECH', for:'a beginner drone for flying and filming', type:'ONLINE'},
+ {t:'Xbox Wireless Controller — Carbon Black', p:49.99, was:64.99, store:'Best Buy', cats:['feed','gaming'], sub:'GAMING', for:'a spare or replacement Xbox controller (works with Series S)', type:'ONLINE'},
+ {t:'HyperX Cloud Stinger 2 wired headset', p:29.99, was:49.99, store:'Best Buy', cats:['gaming','tech'], sub:'HEADSET / AUDIO · IN TECH', for:'a light budget gaming headset', type:'ONLINE'},
+ {t:'Echo Dot (smart speaker with Alexa)', p:49.99, was:119.99, store:'Amazon', cats:['feed','tech','home'], sub:'TECH', for:'music, timers and smart-home voice control', type:'ONLINE'},
+ {t:'Robot vacuum — self-charging', p:149.99, was:299.99, store:'Walmart', cats:['home','tech'], sub:'HOME', for:'hands-off floor cleaning', type:'ONLINE'},
+ {t:'Indoor security camera 2-pack', p:59.99, was:99.99, store:'Amazon', cats:['home','tech'], sub:'HOME', for:'keeping an eye on your place from your phone', type:'ONLINE'},
+ {t:'Fossil men\'s watch — leather strap', p:79.99, was:150, store:'Kohl\'s', cats:['accessories','guys','threads'], sub:'ACCESSORIES', for:'a classic watch for everyday wear', type:'ONLINE', side:'guys'},
+ {t:'Aviator sunglasses — polarized', p:19.99, was:45, store:'Amazon', cats:['accessories','threads'], sub:'ACCESSORIES', for:'shades for driving and sunny days', type:'ONLINE', side:'both'},
+ {t:'Women\'s Nike running shoes', p:64.99, was:110, store:'Kohl\'s', cats:['girls','threads'], sub:'FOR HER', for:'women\'s Nike trainers for running and everyday wear', type:'ONLINE', side:'girls'},
+ {t:'adidas women\'s leggings', p:24.99, was:45, store:'adidas', cats:['girls','threads'], sub:'FOR HER', for:'soft stretch leggings for workouts or lounging', type:'ONLINE', side:'girls'},
+ {t:'Hello Kitty plush — large', p:14.99, was:29.99, store:'Target', cats:['girls'], sub:'FOR HER', for:'a cute Sanrio plush for Hello Kitty fans', type:'ONLINE', side:'girls'},
+ {t:'Lip oil + press-on nail set', p:10.43, was:16, store:'Hot Topic', cats:['girls'], sub:'BEAUTY', for:'a quick makeup-and-nails glow-up kit', type:'ONLINE', side:'girls'},
+ {t:'Men\'s Nike Air Max sneakers', p:89.99, was:140, store:'Foot Locker', cats:['guys','threads'], sub:'FOR HIM', for:'men\'s cushioned everyday sneakers', type:'ONLINE', side:'guys'},
+ {t:'Men\'s grooming kit — beard & trim', p:21.99, was:39.99, store:'Target', cats:['guys'], sub:'FOR HIM', for:'beard trimming and grooming basics', type:'ONLINE', side:'guys'},
+ {t:'Cordless drill driver kit', p:59.99, was:99.99, store:'Home Depot', cats:['guys','home'], sub:'FOR HIM', for:'DIY jobs and fixing stuff around the house', type:'ONLINE', side:'guys'},
+ {t:'Nike hoodies — extra 25% off with code', p:null, was:null, store:'Nike', cats:['threads'], sub:'ALL THREADS', for:'hoodies and fleece for guys and girls', type:'ONLINE', side:'both', note:'Percent-off deal — no single set price, shows under ALL PRICES only.'},
+ {t:'Jordan sneakers — select styles on sale', p:119.99, was:180, store:'Finish Line', cats:['threads','gaming'], sub:'ALL THREADS', for:'Jordan kicks for collectors and everyday wear', type:'ONLINE', side:'both'},
+ {t:'GameStop Pro Deals — pre-owned game sale', p:19.99, was:39.99, store:'GameStop (Omaha)', cats:['gaming'], sub:'GAMING', for:'cheap pre-owned games — in store in Omaha', type:'IN-PERSON · OMAHA, NE'},
+ {t:'Domino\'s — 50% off menu-price pizzas (online order)', p:null, was:null, store:'Domino\'s', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering pizza online at half price', type:'ONLINE', note:'Percent-off deal — shows under ALL PRICES only.'},
+ {t:'Raising Cane\'s box combo', p:10.49, was:null, store:'Raising Cane\'s (Omaha)', cats:['food'], sub:'FOOD · GO HERE — OMAHA', for:'a chicken-finger meal in person in Omaha', type:'IN-PERSON · OMAHA, NE'},
+ {t:'DoorDash — $0 delivery fee promo (DashPass)', p:null, was:null, store:'DoorDash', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering food delivery without the delivery fee', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only.'},
+ {t:'Keurig K-Express coffee maker', p:35, was:79.99, store:'Walmart', cats:['home','feed'], sub:'HOME', for:'fast single-cup coffee at home', type:'ONLINE'}
+];
+const INTEL = [
+ {t:'Cyber Monday — Amazon double drop', when:'Drops at midnight & 8 a.m. PT, Mon Nov 30', tag:'MON NOV 30', for:'general deals'},
+ {t:'Xbox Black Friday Sale — last days', when:'Nov 19 at 9 p.m. PT – Dec 2', tag:'ENDS DEC 2', for:'digital Xbox games (Series S friendly)'},
+ {t:'Target Cyber Monday preview', when:'Starts Sun Nov 29', tag:'SUN NOV 29', for:'toys, tech and home'},
+ {t:'GameStop winter sale teaser', when:'Expected early December', tag:'DEC', for:'games and accessories'}
+];
+
+/* ================= NAV / TABS ================= */
+const TABS = [
+ {id:'feed', label:'⚡ FEED', cat:'feed'},
+ {id:'tech', label:'💻 TECH', cat:'tech'},
+ {id:'gaming', label:'🎮 GAMING', cat:'gaming'},
+ {id:'home', label:'🏠 HOME', cat:'home'},
+ {id:'accessories', label:'🕶️ ACCESSORIES', cat:'accessories'},
+ {id:'girls', label:'💜 GIRLS', cat:'girls'},
+ {id:'guys', label:'🔵 GUYS', cat:'guys'},
+ {id:'food', label:'🍔 FOOD', cat:'food'},
+ {id:'intel', label:'📡 INTEL', cat:'intel'},
+ {id:'threads', label:'👕 ALL THREADS', cat:'threads'}
+];
+let bucket = 'deals', activeTab = 'feed', priceCap = Infinity, threadsFilter = 'both';
+const subnav = document.getElementById('subnav');
+TABS.forEach(tb => {
+  const b = document.createElement('button');
+  b.className = 'subtab' + (tb.id===activeTab ? ' active' : '');
+  b.textContent = tb.label; b.dataset.tab = tb.id;
+  b.style.setProperty('--accent', CAT_SOUNDS[tb.cat].color);
+  b.onclick = () => { activeTab = tb.id; document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active', x.dataset.tab===tb.id)); playCat(tb.cat); splash(CAT_SOUNDS[tb.cat].color); renderDeals(); };
+  subnav.appendChild(b);
+});
+document.querySelectorAll('.bucket').forEach(b => b.onclick = () => {
+  bucket = b.dataset.bucket;
+  document.querySelectorAll('.bucket').forEach(x=>x.classList.toggle('active', x===b));
+  document.getElementById('view-deals').classList.toggle('open', bucket==='deals');
+  document.getElementById('view-games').classList.toggle('open', bucket==='games');
+  subnav.style.display = bucket==='deals' ? 'flex' : 'none';
+  playCat(bucket==='deals' ? 'feed' : 'game'); splash(bucket==='deals' ? '#4ade80' : '#f472b6');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* price filter */
+const priceBar = document.getElementById('priceBar');
+[['ALL PRICES', Infinity], ['$50 AND BELOW', 50], ['$100 AND BELOW', 100], ['$200 AND BELOW', 200], ['$500 AND BELOW', 500]].forEach(([label, cap], i) => {
+  const b = document.createElement('button');
+  b.className = 'priceBtn' + (i===0 ? ' active' : ''); b.textContent = label;
+  b.onclick = () => { priceCap = cap; document.querySelectorAll('.priceBtn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); tone(740,.07); renderDeals(); };
+  priceBar.appendChild(b);
+});
+function passesPrice(d){ return d.p === null ? priceCap === Infinity : d.p <= priceCap; }
+function money(n){ return n === null ? 'SEE STORE' : '$' + (Number.isInteger(n) ? n : n.toFixed(2)); }
+function dealCard(d){
+  const off = (d.p !== null && d.was) ? Math.round((1 - d.p/d.was) * 100) : null;
+  return `<article class="card">
+    <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${off ? `<span class="badge off">-${off}%</span>` : ''}</div>
+    <h3>${d.t}</h3>
+    <div class="priceRow"><span class="price">${money(d.p)}</span>${d.was ? `<span class="was">$${d.was}</span>` : ''}${off ? `<span style="color:var(--green);font-size:12px">save $${(d.was - d.p).toFixed(2).replace(/\.00$/,'')}</span>` : ''}</div>
+    <div class="forLine"><b>FOR:</b> ${d.for}</div>
+    <div class="storeLine">▸ ${d.sub || ''} · at ${d.store}</div>
+    ${d.note ? `<div class="note">${d.note}</div>` : ''}
+  </article>`;
+}
+function renderDeals(){
+  const area = document.getElementById('dealArea');
+  if (activeTab === 'intel'){
+    area.innerHTML = `<div class="sectionHead">~/incoming_transmissions</div>
+      <div class="sectionSub">Deals that have not started yet, with the date each one starts. Not live yet — Intel isn't price-filtered.</div>
+      <div class="grid">${INTEL.map(i => `<article class="card"><div class="badges"><span class="badge online">● UPCOMING</span><span class="badge inperson">${i.tag}</span></div><h3>${i.t}</h3><div class="forLine"><b>FOR:</b> ${i.for}</div><div class="storeLine">◷ ${i.when}</div></article>`).join('')}</div>`;
+    renderUpcoming(); return;
+  }
+  if (activeTab === 'threads'){
+    const list = DEALS.filter(d => d.cats.includes('threads') && passesPrice(d) && (threadsFilter==='both' || d.side===threadsFilter || d.side==='both'));
+    area.innerHTML = `<div class="sectionHead">~/all_threads</div>
+      <div class="sectionSub">Clothes, shoes and accessories — guys and girls mixed. Girls and Guys keep their own tabs too.</div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="priceBtn ${threadsFilter==='both'?'active':''}" onclick="setThreads('both')">⚥ MIXED</button>
+        <button class="priceBtn ${threadsFilter==='girls'?'active':''}" onclick="setThreads('girls')">💜 GIRLS ONLY</button>
+        <button class="priceBtn ${threadsFilter==='guys'?'active':''}" onclick="setThreads('guys')">🔵 GUYS ONLY</button>
+      </div>
+      ${list.length ? `<div class="grid">${list.map(dealCard).join('')}</div>` : `<div class="emptyNote">No threads deals at this filter in the launch data.</div>`}`;
+    renderUpcoming(); return;
+  }
+  const list = DEALS.filter(d => d.cats.includes(activeTab) && passesPrice(d));
+  const tab = TABS.find(t => t.id === activeTab);
+  area.innerHTML = `<div class="sectionHead">~/${activeTab}</div>
+    ${list.length ? `<div class="grid">${list.map(dealCard).join('')}</div>` : `<div class="emptyNote">No ${tab.label} deals ${priceCap===Infinity ? '' : 'at this price cap '}in the launch data.<br>Try ALL PRICES or another tab.</div>`}`;
+  renderUpcoming();
+}
+function setThreads(f){ threadsFilter = f; playCat('threads'); splash(CAT_SOUNDS.threads.color); renderDeals(); }
+function renderUpcoming(){
+  document.getElementById('upcomingList').innerHTML = INTEL.map(i =>
+    `<article class="card" style="margin-top:10px"><div class="badges"><span class="badge inperson">${i.tag}</span></div><h3 style="font-size:14px">${i.t}</h3><div class="storeLine">◷ ${i.when}</div></article>`).join('');
+}
+/* countdown to Cyber Monday Nov 30 2026 00:00 CT (UTC-6) */
+const CM_TARGET = Date.UTC(2026, 10, 30, 6, 0, 0);
+function tickCd(){
+  const el = document.getElementById('countdown'); if(!el) return;
+  let diff = CM_TARGET - Date.now();
+  if (diff <= 0){ el.textContent = 'DROP IS LIVE'; return; }
+  const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+  el.textContent = [d,h,m,s].map(n => String(n).padStart(2,'0')).join(':');
+}
+setInterval(tickCd, 1000); tickCd();
+renderDeals();
+</script>
+<script>
+'use strict';
+/* ================= GAMES ================= */
+const PADS = [
+  {name:'GAMING', color:'#4ade80', freq:392, cat:'gaming'},
+  {name:'TECH', color:'#818cf8', freq:523, cat:'tech'},
+  {name:'GIRLS', color:'#e879f9', freq:659, cat:'girls'},
+  {name:'FOOD', color:'#fb923c', freq:784, cat:'food'}
+];
+function buildPads(containerId, onTap){
+  const c = document.getElementById(containerId);
+  PADS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'pad'; b.textContent = p.name;
+    b.style.borderColor = p.color; b.style.color = p.color;
+    b.onclick = () => { flashPad(b, p); onTap && onTap(i); };
+    c.appendChild(b);
+  });
+  return c.querySelectorAll('.pad');
+}
+function flashPad(el, p){ el.classList.add('lit'); tone(p.freq, .18, 'square', .13); splash(p.color); setTimeout(()=>el.classList.remove('lit'), 220); }
+const freePads = buildPads('freePads', null);
+const showPads = buildPads('showPads', null);
+
+/* ---- games hub ---- */
+const GAMES = [
+  {icon:'🎛️', title:'FIDGET DECK', desc:'Soundboard pads, chaos mode, pitch slider.', panel:'panel-fidget', cat:'fidget'},
+  {icon:'🧠', title:'SEQUENCE BREACH', desc:'Crack the flashing access code.', panel:'panel-memory', cat:'gaming'},
+  {icon:'🎸', title:'RHYTHM BREACH', desc:'Tap falling packets at the firewall line.', panel:'panel-rhythm', cat:'tech'},
+  {icon:'👆', title:'FREE JACK-IN', desc:'Free-tap lights and noises. No rules.', panel:'panel-free', cat:'feed'},
+  {icon:'🌈', title:'SIGNAL LIGHT SHOW', desc:'Random jingle + flashing pads.', panel:'panel-lightshow', cat:'threads'},
+  {icon:'🏆', title:'TOP HACKERS', desc:'The shared leaderboard. Compete.', panel:'panel-board', cat:'intel'}
+];
+const gameGrid = document.getElementById('gameGrid');
+GAMES.forEach(g => {
+  const b = document.createElement('button');
+  b.className = 'gameCard';
+  b.innerHTML = `<div class="gi">${g.icon}</div><div class="gt">${g.title}</div><div class="gd">${g.desc}</div>`;
+  b.onclick = () => { playCat(g.cat); splash(CAT_SOUNDS[g.cat].color); openPanel(g.panel); };
+  gameGrid.appendChild(b);
+});
+const standby = document.createElement('div');
+standby.className = 'gameCard standby';
+standby.innerHTML = `<div class="gi">🛠️</div><div class="gt">MORE GAMES INCOMING</div><div class="gd">Standby slot — the next exploit drops here.</div>`;
+gameGrid.appendChild(standby);
+function openPanel(id){
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('open', p.id === id));
+  const el = document.getElementById(id);
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---- Fidget Deck ---- */
+const fidgetPads = document.getElementById('fidgetPads');
+Object.entries(CAT_SOUNDS).forEach(([cat, s]) => {
+  const b = document.createElement('button');
+  b.className = 'pad'; b.textContent = cat.toUpperCase();
+  b.style.borderColor = s.color; b.style.color = s.color;
+  b.onclick = () => { s.fn(); splash(s.color); b.classList.add('lit'); setTimeout(()=>b.classList.remove('lit'), 200); };
+  fidgetPads.appendChild(b);
+});
+document.getElementById('pitchSlider').addEventListener('input', e => {
+  pitchMult = parseFloat(e.target.value);
+  document.getElementById('pitchVal').textContent = pitchMult.toFixed(1) + '×';
+});
+document.getElementById('chaosBtn').onclick = () => {
+  const cats = Object.keys(CAT_SOUNDS);
+  for (let i = 0; i < 6; i++) setTimeout(() => { const c = cats[Math.floor(Math.random()*cats.length)]; playCat(c); splash(CAT_SOUNDS[c].color); }, i * 170);
+};
+
+/* ---- Jingles / Light Show ---- */
+const N = {C4:262, D4:294, E4:330, F4:349, G4:392, A4:440, B4:494, C5:523, D5:587, E5:659, G5:784, A5:880};
+const JINGLES = [
+  {name:'BREACH RUN', notes:[[N.E4,1],[N.G4,1],[N.C5,1],[N.G4,1],[N.A4,1],[N.G4,1],[N.E4,2]]},
+  {name:'NEON BREACH', notes:[[N.A4,1],[N.C5,1],[N.E5,1],[N.C5,1],[N.D5,1],[N.A4,2]]},
+  {name:'GLITCH POP', notes:[[N.C5,.5],[N.C5,.5],[N.G4,1],[N.A4,1],[N.E4,1],[N.G4,2]]},
+  {name:'FIREWALL BOSS', notes:[[N.C4,1],[N.C4,1],[N.G4,1],[N.F4,1],[N.E4,1],[N.D4,1],[N.C4,2]]},
+  {name:'MIDNIGHT VAULT', notes:[[N.A4,1.5],[N.G4,.5],[N.E4,1],[N.D4,1],[N.E4,3]]}
+];
+let lastJingle = -1, showTimers = [];
+function padForFreq(f){ if (f < 340) return 0; if (f < 460) return 1; if (f < 600) return 2; return 3; }
+function stopShow(){ showTimers.forEach(clearTimeout); showTimers = []; }
+function playJingle(fromShuffle){
+  stopShow();
+  let idx; do { idx = Math.floor(Math.random() * JINGLES.length); } while (JINGLES.length > 1 && idx === lastJingle);
+  lastJingle = idx;
+  const j = JINGLES[idx], step = 210; let t = 0;
+  document.getElementById('showStatus').innerHTML = `♪ NOW PLAYING — <b>${j.name}</b>`;
+  j.notes.forEach(([f, len]) => {
+    showTimers.push(setTimeout(() => {
+      tone(f, .22, 'square', .13);
+      const pad = showPads[padForFreq(f)];
+      pad.classList.add('lit'); splash(PADS[padForFreq(f)].color);
+      setTimeout(() => pad.classList.remove('lit'), 200);
+    }, t));
+    t += step * len;
+  });
+  showTimers.push(setTimeout(() => { document.getElementById('showStatus').textContent = 'Show over. Start it again or shuffle.'; }, t + 100));
+}
+document.getElementById('showStart').onclick = () => playJingle(false);
+document.getElementById('showShuffle').onclick = () => playJingle(true);
+document.getElementById('showStop').onclick = () => { stopShow(); document.getElementById('showStatus').textContent = 'Show stopped.'; };
+document.getElementById('jingleBtn2').onclick = () => { openPanel('panel-lightshow'); playJingle(true); };
+
+/* ---- Sequence Breach (memory) ---- */
+let memSeq = [], memIdx = 0, memPlaying = false, memBest = +(localStorage.getItem('dh_mem_best') || 0);
+document.getElementById('memBest').textContent = memBest;
+const memPadEls = buildPads('memPads', i => {
+  if (memPlaying || !memSeq.length) return;
+  if (i === memSeq[memIdx]){
+    memIdx++;
+    if (memIdx === memSeq.length){
+      const round = memSeq.length;
+      document.getElementById('memStatus').textContent = `ROUND ${round} CLEARED — code getting longer…`;
+      if (round > memBest){ memBest = round; localStorage.setItem('dh_mem_best', memBest); document.getElementById('memBest').textContent = memBest; }
+      offerScore('memory', round, `LVL ${round}`);
+      memPlaying = true;
+      setTimeout(() => { memSeq.push(Math.floor(Math.random()*4)); playMemSeq(); }, 900);
+    }
+  } else {
+    tone(110, .4, 'sawtooth', .14); splash('#f87171');
+    document.getElementById('memStatus').textContent = `💥 TRACE BURNED — BREACH FAILED at round ${memSeq.length}.`;
+    memSeq = []; memPlaying = false;
+  }
+});
+function playMemSeq(){
+  memPlaying = true; memIdx = 0;
+  document.getElementById('memRound').textContent = memSeq.length;
+  memSeq.forEach((p, k) => setTimeout(() => flashPad(memPadEls[p], PADS[p]), 450 + k * 480));
+  setTimeout(() => { memPlaying = false; document.getElementById('memStatus').textContent = 'Your turn — repeat the code.'; }, 450 + memSeq.length * 480);
+}
+document.getElementById('memStart').onclick = () => { memSeq = [Math.floor(Math.random()*4)]; playCat('gaming'); playMemSeq(); };
+
+/* ---- Rhythm Breach ---- */
+const highway = document.getElementById('highway');
+for (let i = 0; i < 4; i++){ const l = document.createElement('div'); l.className = 'lane'; l.style.left = (i*25) + '%'; highway.appendChild(l); }
+const laneBtnsEl = document.getElementById('laneBtns');
+PADS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'laneBtn'; b.textContent = p.name; b.style.borderColor = p.color; b.style.color = p.color;
+  b.onclick = () => rhythmTap(i, b);
+  laneBtnsEl.appendChild(b);
+});
+let rRun = false, rNotes = [], rScore = 0, rCombo = 0, rPerfect = 0, rGood = 0, rMiss = 0, rStartT = 0, rRAF = null, rChart = [];
+function judge(txt, color){ const j = document.getElementById('judge'); j.textContent = txt; j.style.color = color; clearTimeout(j._h); j._h = setTimeout(()=>j.textContent='', 450); }
+function rhythmTap(lane, btn){
+  if (!rRun) { flashPad(btn, PADS[lane]); return; }
+  tone(PADS[lane].freq, .15, 'square', .12); splash(PADS[lane].color);
+  const lineY = highway.clientHeight - 52;
+  let best = null, bestD = 1e9;
+  rNotes.forEach(n => { if (n.lane === lane && !n.hit){ const d = Math.abs((n.y + 13) - lineY); if (d < bestD){ bestD = d; best = n; } } });
+  if (best && bestD <= 30){ best.hit = true; best.el.remove(); rNotes = rNotes.filter(n => n !== best); rScore += 300; rPerfect++; rCombo++; judge('PERFECT', '#4ade80'); }
+  else if (best && bestD <= 66){ best.hit = true; best.el.remove(); rNotes = rNotes.filter(n => n !== best); rScore += 100; rGood++; rCombo++; judge('GOOD', '#22d3ee'); }
+  else { rCombo = 0; judge('MISS', '#f87171'); }
+  updateRStats();
+}
+function updateRStats(){
+  document.getElementById('rScore').textContent = rScore;
+  document.getElementById('rCombo').textContent = rCombo;
+  document.getElementById('rPerfect').textContent = rPerfect;
+  document.getElementById('rGood').textContent = rGood;
+  document.getElementById('rMiss').textContent = rMiss;
+}
+function startRhythm(){
+  stopRhythm();
+  rRun = true; rScore = 0; rCombo = 0; rPerfect = 0; rGood = 0; rMiss = 0; rNotes = []; updateRStats();
+  rChart = []; let t = 600;
+  for (let i = 0; i < 48; i++){ rChart.push({t, lane: Math.floor(Math.random()*4)}); t += Math.max(340, 640 - i * 7); if (i > 30 && Math.random() < .35){ rChart.push({t: t - 40, lane: Math.floor(Math.random()*4)}); } }
+  rStartT = performance.now();
+  document.getElementById('rStatus').textContent = 'Track running…';
+  const speed = () => (highway.clientHeight) / 1500; // px per ms
+  function frame(now){
+    if (!rRun) return;
+    const el = now - rStartT;
+    while (rChart.length && rChart[0].t <= el){
+      const c = rChart.shift();
+      const nEl = document.createElement('div');
+      nEl.className = 'rnote'; nEl.style.top = '-30px';
+      nEl.style.background = PADS[c.lane].color; nEl.style.borderColor = '#fff';
+      nEl.style.left = `calc(${c.lane*25}% + 19%)`; nEl.style.width = '12.5%';
+      highway.appendChild(nEl);
+      rNotes.push({lane: c.lane, y: -30, el: nEl, hit: false, born: el});
+    }
+    const lineY = highway.clientHeight - 52;
+    rNotes.forEach(n => { n.y = -30 + (el - n.born) * speed(); n.el.style.top = n.y + 'px'; });
+    const missed = rNotes.filter(n => n.y > lineY + 74);
+    missed.forEach(n => { n.el.remove(); rMiss++; rCombo = 0; judge('MISS', '#f87171'); tone(110, .25, 'sawtooth', .1); });
+    if (missed.length){ rNotes = rNotes.filter(n => !missed.includes(n)); updateRStats(); }
+    if (!rChart.length && !rNotes.length){ finishRhythm(); return; }
+    rRAF = requestAnimationFrame(frame);
+  }
+  rRAF = requestAnimationFrame(frame);
+}
+function finishRhythm(){
+  rRun = false;
+  const total = rPerfect + rGood + rMiss, acc = total ? Math.round((rPerfect + rGood) / total * 100) : 0;
+  document.getElementById('rStatus').textContent = `TRACK COMPLETE — score ${rScore}, accuracy ${acc}%.`;
+  judge(acc >= 90 ? 'RANK S' : acc >= 75 ? 'RANK A' : acc >= 55 ? 'RANK B' : acc >= 35 ? 'RANK C' : 'RANK D', '#fbbf24');
+  if (rScore > 0) offerScore('rhythm', rScore, `${acc}% ACC`);
+}
+function stopRhythm(){ rRun = false; if (rRAF) cancelAnimationFrame(rRAF); rNotes.forEach(n => n.el.remove()); rNotes = []; }
+document.getElementById('rStart').onclick = () => { playCat('tech'); startRhythm(); };
+document.getElementById('rStop').onclick = () => { stopRhythm(); document.getElementById('rStatus').textContent = 'Track stopped.'; };
+
+/* ================= LEADERBOARD (shared via /api/scores) ================= */
+const API = '/api/scores';
+let pendingScore = null;
+async function fetchBoard(mode){
+  try{
+    const r = await fetch(`${API}?mode=${mode}`);
+    if (!r.ok) throw 0;
+    const d = await r.json(); return d.scores || [];
+  }catch(e){
+    return JSON.parse(localStorage.getItem('dh_lb_' + mode) || '[]');
+  }
+}
+function renderBoard(elId, rows){
+  const el = document.getElementById(elId);
+  if (!rows.length){ el.innerHTML = '<div class="lbEmpty">No scores yet — be the first hacker on the board.</div>'; return; }
+  el.innerHTML = `<table class="lbTable"><tr><th>#</th><th>TAG</th><th>SCORE</th><th></th></tr>${rows.map((r, i) =>
+    `<tr><td class="rank">${i+1}</td><td class="ini">${r.initials}</td><td>${r.score}</td><td style="color:var(--muted)">${r.detail || ''}</td></tr>`).join('')}</table>`;
+}
+async function refreshBoards(){
+  renderBoard('lbMemory', await fetchBoard('memory'));
+  renderBoard('lbRhythm', await fetchBoard('rhythm'));
+}
+async function offerScore(mode, score, detail){
+  const rows = await fetchBoard(mode);
+  if (rows.length >= 10 && score <= rows[rows.length-1].score) return;
+  pendingScore = {mode, score, detail};
+  document.getElementById('lbFormText').textContent = `${mode === 'memory' ? 'Sequence Breach' : 'Rhythm Breach'} — score ${score}. Enter 1–3 initials:`;
+  document.getElementById('lbForm').style.display = 'block';
+  openPanel('panel-board');
+}
+document.getElementById('lbSubmit').onclick = async () => {
+  if (!pendingScore) return;
+  const initials = document.getElementById('lbInitials').value.toUpperCase().trim();
+  if (!/^[A-Z0-9]{1,3}$/.test(initials)){ toast('Initials must be 1–3 letters/numbers'); return; }
+  const payload = {initials, mode: pendingScore.mode, score: pendingScore.score, detail: pendingScore.detail};
+  try{
+    const r = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    toast(d.rank ? `Posted! You're #${d.rank} on the board 🏆` : 'Score posted!');
+  }catch(e){
+    const key = 'dh_lb_' + payload.mode;
+    const rows = JSON.parse(localStorage.getItem(key) || '[]');
+    rows.push({initials, score: payload.score, detail: payload.detail});
+    rows.sort((a,b) => b.score - a.score);
+    localStorage.setItem(key, JSON.stringify(rows.slice(0,10)));
+    toast('API offline — score saved on this device only');
+  }
+  pendingScore = null;
+  document.getElementById('lbForm').style.display = 'none';
+  document.getElementById('lbInitials').value = '';
+  refreshBoards();
+};
+document.getElementById('lbCancel').onclick = () => { pendingScore = null; document.getElementById('lbForm').style.display = 'none'; };
+document.getElementById('lbRefresh').onclick = refreshBoards;
+refreshBoards();
+
+/* ================= BOOT / SOUND / INSTALL ================= */
+document.getElementById('soundToggle').onclick = (e) => {
+  soundOn = !soundOn;
+  e.target.textContent = soundOn ? '🔊 SOUND: ON' : '🔇 SOUND: OFF';
+  if (soundOn) tone(880, .1);
+};
+const BOOT_LINES = ['> establishing secure connection…', '> bypassing paywalls… OK', '> scanning 24 stores… OK', '> Omaha in-person filter… ENGAGED', '> loading hacker games… OK', '> ALL SYSTEMS HOT'];
+const term = document.getElementById('bootTerm');
+let bi = 0;
+const bootTimer = setInterval(() => {
+  if (bi < BOOT_LINES.length){ term.textContent += BOOT_LINES[bi++] + '\n'; }
+  else { clearInterval(bootTimer); document.getElementById('jackIn').style.display = 'block'; }
+}, 260);
+function endBoot(){ document.getElementById('boot').style.display = 'none'; playCat('feed'); splash('#a855f7'); }
+document.getElementById('jackIn').onclick = endBoot;
+document.getElementById('skipBoot').onclick = () => { clearInterval(bootTimer); endBoot(); };
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'inline-block'; });
+document.getElementById('installBtn').onclick = async () => {
+  if (deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+  else toast('To install: open the Chrome ⋮ menu → "Add to Home screen" / "Install app"');
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
+</body>
+</html>
+
