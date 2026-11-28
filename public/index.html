@@ -117,7 +117,7 @@ input[type=range]{width:100%;accent-color:var(--purple);margin:10px 0;}
 .lbTable .ini{font-weight:900;letter-spacing:2px;}
 .lbEmpty{color:var(--muted);font-size:12px;padding:10px 0;}
 #lbForm{display:none;margin-top:12px;border:1px dashed var(--gold);border-radius:12px;padding:12px;}
-#lbForm input{width:110px;padding:10px;font-size:20px;letter-spacing:6px;text-transform:uppercase;background:#05020c;color:var(--gold);border:1px solid var(--gold);border-radius:8px;font-family:inherit;text-align:center;}
+#lbForm input{width:132px;padding:10px;font-size:20px;letter-spacing:6px;text-transform:uppercase;background:#05020c;color:var(--gold);border:1px solid var(--gold);border-radius:8px;font-family:inherit;text-align:center;}
 footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;line-height:1.7;}
 .view{display:none;} .view.open{display:block;}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--panel2);border:1px solid var(--purple);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;z-index:80;transition:transform .3s;max-width:92vw;text-align:center;}
@@ -229,7 +229,7 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
         <div style="color:var(--gold);font-weight:900;letter-spacing:2px">★ NEW HIGH SCORE ★</div>
         <div class="sub" id="lbFormText"></div>
         <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <input id="lbInitials" maxlength="3" placeholder="AAA" autocomplete="off">
+          <input id="lbInitials" maxlength="4" placeholder="AAAA" autocomplete="off">
           <button class="bigBtn" id="lbSubmit" style="margin:0">POST SCORE</button>
           <button class="pillBtn" id="lbCancel">skip</button>
         </div>
@@ -529,14 +529,21 @@ const memPadEls = buildPads('memPads', i => {
       const round = memSeq.length;
       document.getElementById('memStatus').textContent = `ROUND ${round} CLEARED — code getting longer…`;
       if (round > memBest){ memBest = round; localStorage.setItem('dh_mem_best', memBest); document.getElementById('memBest').textContent = memBest; }
-      offerScore('memory', round, `LVL ${round}`);
+      // No leaderboard prompt mid-game — initials are only offered at game
+      // over, and only if the final score qualifies (see the fail branch).
       memPlaying = true;
       setTimeout(() => { memSeq.push(Math.floor(Math.random()*4)); playMemSeq(); }, 900);
     }
   } else {
     tone(110, .4, 'sawtooth', .14); splash('#f87171');
+    // Game over: the run's score is the number of rounds cleared before the
+    // miss (the sequence length minus the round just failed). This is the
+    // only moment a leaderboard entry is offered for Sequence Breach.
+    const finalScore = Math.max(0, memSeq.length - 1);
     document.getElementById('memStatus').textContent = `💥 TRACE BURNED — BREACH FAILED at round ${memSeq.length}.`;
+    if (finalScore > memBest){ memBest = finalScore; localStorage.setItem('dh_mem_best', memBest); document.getElementById('memBest').textContent = memBest; }
     memSeq = []; memPlaying = false;
+    offerScore('memory', finalScore, `LVL ${finalScore}`);
   }
 });
 function playMemSeq(){
@@ -612,7 +619,9 @@ function finishRhythm(){
   const total = rPerfect + rGood + rMiss, acc = total ? Math.round((rPerfect + rGood) / total * 100) : 0;
   document.getElementById('rStatus').textContent = `TRACK COMPLETE — score ${rScore}, accuracy ${acc}%.`;
   judge(acc >= 90 ? 'RANK S' : acc >= 75 ? 'RANK A' : acc >= 55 ? 'RANK B' : acc >= 35 ? 'RANK C' : 'RANK D', '#fbbf24');
-  if (rScore > 0) offerScore('rhythm', rScore, `${acc}% ACC`);
+  // Run finished — the only moment a leaderboard entry is offered for
+  // Rhythm Breach. offerScore checks qualification first.
+  offerScore('rhythm', rScore, `${acc}% ACC`);
 }
 function stopRhythm(){ rRun = false; if (rRAF) cancelAnimationFrame(rRAF); rNotes.forEach(n => n.el.remove()); rNotes = []; }
 document.getElementById('rStart').onclick = () => { playCat('tech'); startRhythm(); };
@@ -640,22 +649,41 @@ async function refreshBoards(){
   renderBoard('lbMemory', await fetchBoard('memory'));
   renderBoard('lbRhythm', await fetchBoard('rhythm'));
 }
+// Called ONLY at game end (memory: breach failed; rhythm: track finished).
+// Checks the current board for the mode first — fetchBoard returns the shared
+// API board, or the per-device local fallback board when the API is
+// unreachable — and shows the initials form only if the score qualifies for
+// the Top 10: the board has fewer than 10 entries, or the score beats the
+// lowest entry on it. A non-qualifying score gets a plain game-over message
+// and NO initials form.
 async function offerScore(mode, score, detail){
   const rows = await fetchBoard(mode);
-  if (rows.length >= 10 && score <= rows[rows.length-1].score) return;
+  const qualifies = score > 0 && (rows.length < 10 || score > rows[rows.length - 1].score);
+  if (!qualifies){
+    pendingScore = null;
+    document.getElementById('lbForm').style.display = 'none';
+    toast(`Game over — score ${score} didn't make the Top 10 board`);
+    return false;
+  }
   pendingScore = {mode, score, detail};
-  document.getElementById('lbFormText').textContent = `${mode === 'memory' ? 'Sequence Breach' : 'Rhythm Breach'} — score ${score}. Enter 1–3 initials:`;
+  document.getElementById('lbFormText').textContent = `${mode === 'memory' ? 'Sequence Breach' : 'Rhythm Breach'} — score ${score}. Enter 1–4 initials:`;
   document.getElementById('lbForm').style.display = 'block';
   openPanel('panel-board');
+  return true;
 }
 document.getElementById('lbSubmit').onclick = async () => {
   if (!pendingScore) return;
   const initials = document.getElementById('lbInitials').value.toUpperCase().trim();
-  if (!/^[A-Z0-9]{1,3}$/.test(initials)){ toast('Initials must be 1–3 letters/numbers'); return; }
+  if (!/^[A-Z0-9]{1,4}$/.test(initials)){ toast('Initials must be 1–4 letters/numbers'); return; }
   const payload = {initials, mode: pendingScore.mode, score: pendingScore.score, detail: pendingScore.detail};
   try{
     const r = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
-    if (!r.ok) throw 0;
+    if (!r.ok){
+      let errMsg = '';
+      try{ errMsg = (await r.json()).error || ''; }catch(_){}
+      if (r.status === 400 && errMsg){ toast(errMsg); return; } // rejected (e.g. blocked initials) — keep the form open to fix them
+      throw 0;
+    }
     const d = await r.json();
     toast(d.rank ? `Posted! You're #${d.rank} on the board 🏆` : 'Score posted!');
   }catch(e){
