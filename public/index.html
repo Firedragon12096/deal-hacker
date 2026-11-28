@@ -41,9 +41,8 @@ header{padding:14px 14px 6px;text-align:center;}
 .bucket{padding:16px 8px;font-size:clamp(15px,4.5vw,20px);font-weight:900;letter-spacing:2px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--muted);}
 .bucket.active[data-bucket="deals"]{color:#05020c;background:linear-gradient(135deg,var(--green),#22c55e);border-color:var(--green);box-shadow:0 0 20px rgba(74,222,128,.45);}
 .bucket.active[data-bucket="games"]{color:#05020c;background:linear-gradient(135deg,#f472b6,#a855f7);border-color:#f472b6;box-shadow:0 0 20px rgba(244,114,182,.45);}
-#subnav{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;max-width:760px;margin:0 auto;scrollbar-width:none;}
-#subnav::-webkit-scrollbar{display:none;}
-.subtab{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12px;letter-spacing:1px;font-weight:700;}
+#subnav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;max-width:760px;margin:0 auto;}
+.subtab{flex:0 1 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12px;letter-spacing:1px;font-weight:700;}
 .subtab.active{color:#fff;border-color:var(--accent,#a855f7);background:var(--panel2);box-shadow:0 0 12px var(--accent,#a855f7);}
 main{max-width:760px;margin:0 auto;padding:4px 14px 30px;}
 /* ---------- PRICE FILTER ---------- */
@@ -76,6 +75,16 @@ main{max-width:760px;margin:0 auto;padding:4px 14px 30px;}
 #upcoming h2{margin:0 0 4px;font-size:15px;letter-spacing:2px;color:var(--cyan);}
 #countdown{font-size:clamp(28px,9vw,44px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 16px var(--cyan);text-align:center;margin:8px 0 2px;font-variant-numeric:tabular-nums;}
 .cdLabels{display:flex;justify-content:center;gap:clamp(14px,6vw,34px);color:var(--muted);font-size:10px;letter-spacing:3px;}
+.upList{margin-top:12px;border-top:1px dashed var(--line);}
+.upRow{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:8px 2px;border-bottom:1px dashed #241145;font-size:12px;}
+.upRow .upName{font-weight:800;color:#e9d5ff;}
+.upRow .upWhen{color:var(--muted);}
+.upRow .badge{margin-left:auto;}
+.card a.dealLink{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:8px;border:1px solid var(--green);color:var(--green);font-weight:900;font-size:12px;letter-spacing:1px;text-decoration:none;}
+.card a.dealLink:active{transform:scale(.97);background:rgba(74,222,128,.12);}
+#installHelp{display:none;max-width:760px;margin:8px auto 0;padding:12px 14px;border:1px dashed var(--purple);border-radius:12px;background:var(--panel);font-size:12px;line-height:1.7;color:var(--muted);text-align:left;}
+#installHelp.open{display:block;}
+#installHelp b{color:#fff;}
 /* ---------- GAMES HUB ---------- */
 .gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
 .gameCard{padding:18px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--text);text-align:left;}
@@ -144,7 +153,13 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
   <div id="tagline">// DEALS · FIDGET · HACKER GAMES</div>
   <div class="topRow">
     <button class="pillBtn" id="soundToggle">🔊 SOUND: ON</button>
-    <button class="pillBtn" id="installBtn" style="display:none">⬇ INSTALL APP</button>
+    <button class="pillBtn" id="installBtn">⬇ INSTALL APP</button>
+  </div>
+  <div id="installHelp">
+    <b>📲 Put Deal Hacker on your home screen:</b><br>
+    <b>Android (Chrome):</b> tap the ⋮ menu (top right) → <b>"Add to Home screen"</b> or <b>"Install app"</b>.<br>
+    <b>iPhone (Safari):</b> tap the <b>Share</b> button → <b>"Add to Home Screen"</b>.<br>
+    If your browser pops up its own install prompt when you tap INSTALL APP, use that — it's even faster.
   </div>
 </header>
 
@@ -284,12 +299,12 @@ function toast(msg){ const t = document.getElementById('toast'); t.textContent =
 /* ================= DEAL DATA (sample launch data) ================= */
 const DEALS = [
  {t:'Razer BlackShark V2 X headset (Xbox version)', p:29.98, was:49.99, store:'Walmart', cats:['feed','tech','gaming'], sub:'HEADSET / AUDIO · IN TECH', for:'a wired gaming headset with memory-foam cushions — easy on the top of your head', type:'ONLINE'},
- {t:'Sony INZONE H9 wireless gaming headset', p:138, was:330, store:'Amazon', cats:['feed','tech','gaming'], sub:'HEADSET / AUDIO · IN TECH', for:'noise-cancelling wireless gaming audio', type:'ONLINE'},
+ {t:'Sony INZONE H9 wireless gaming headset', p:138, was:330, store:'Amazon', cats:['feed','tech','gaming'], sub:'HEADSET / AUDIO · IN TECH', for:'noise-cancelling wireless gaming audio', type:'ONLINE', url:'https://www.amazon.com/dp/B0B1TDHLPT/ref=sr_1_10'},
  {t:'TCL 55" 4K Roku Smart TV', p:168, was:279.99, store:'Walmart', cats:['feed','tech'], sub:'TV · IN TECH', for:'a big 55-inch 4K TV for your room or living room', type:'ONLINE'},
- {t:'Insignia 55" Class F50 Fire TV 4K', p:169.99, was:299.99, store:'Best Buy', cats:['feed','tech'], sub:'TV · IN TECH', for:'a 55-inch 4K smart TV with Fire TV built in', type:'ONLINE'},
+ {t:'Insignia 55" Class F50 Fire TV 4K', p:169.99, was:299.99, store:'Best Buy', cats:['feed','tech'], sub:'TV · IN TECH', for:'a 55-inch 4K smart TV with Fire TV built in', type:'ONLINE', url:'https://www.bestbuy.com/product/insignia-55-class-f50-series-led-4k-uhd-smart-fire-tv/J2FPJKSV76/sku/6607832'},
  {t:'LEGO Star Wars set — build & display', p:49.99, was:69.99, store:'Target', cats:['tech','gaming'], sub:'TOYS — THE REST, IN TECH', for:'a LEGO build for Star Wars fans and collectors', type:'ONLINE'},
  {t:'Mini drone with camera', p:39.99, was:89.99, store:'Amazon', cats:['tech'], sub:'TOYS — THE REST, IN TECH', for:'a beginner drone for flying and filming', type:'ONLINE'},
- {t:'Xbox Wireless Controller — Carbon Black', p:49.99, was:64.99, store:'Best Buy', cats:['feed','gaming'], sub:'GAMING', for:'a spare or replacement Xbox controller (works with Series S)', type:'ONLINE'},
+ {t:'Xbox Wireless Controller — Carbon Black', p:49.99, was:64.99, store:'Best Buy', cats:['feed','gaming'], sub:'GAMING', for:'a spare or replacement Xbox controller (works with Series S)', type:'ONLINE', url:'https://www.bestbuy.com/product/microsoft-xbox-wireless-controller-for-xbox-series-x-xbox-series-s-xbox-one-pcs-and-cloud-enabled-devices-carbon-black/JJGXPXQXJY?cmp=RMX'},
  {t:'HyperX Cloud Stinger 2 wired headset', p:29.99, was:49.99, store:'Best Buy', cats:['gaming','tech'], sub:'HEADSET / AUDIO · IN TECH', for:'a light budget gaming headset', type:'ONLINE'},
  {t:'Echo Dot (smart speaker with Alexa)', p:49.99, was:119.99, store:'Amazon', cats:['feed','tech','home'], sub:'TECH', for:'music, timers and smart-home voice control', type:'ONLINE'},
  {t:'Robot vacuum — self-charging', p:149.99, was:299.99, store:'Walmart', cats:['home','tech'], sub:'HOME', for:'hands-off floor cleaning', type:'ONLINE'},
@@ -307,7 +322,7 @@ const DEALS = [
  {t:'Jordan sneakers — select styles on sale', p:119.99, was:180, store:'Finish Line', cats:['threads','gaming'], sub:'ALL THREADS', for:'Jordan kicks for collectors and everyday wear', type:'ONLINE', side:'both'},
  {t:'GameStop Pro Deals — pre-owned game sale', p:19.99, was:39.99, store:'GameStop (Omaha)', cats:['gaming'], sub:'GAMING', for:'cheap pre-owned games — in store in Omaha', type:'IN-PERSON · OMAHA, NE'},
  {t:'Domino\'s — 50% off menu-price pizzas (online order)', p:null, was:null, store:'Domino\'s', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering pizza online at half price', type:'ONLINE', note:'Percent-off deal — shows under ALL PRICES only.'},
- {t:'Raising Cane\'s box combo', p:10.49, was:null, store:'Raising Cane\'s (Omaha)', cats:['food'], sub:'FOOD · GO HERE — OMAHA', for:'a chicken-finger meal in person in Omaha', type:'IN-PERSON · OMAHA, NE'},
+ {t:'Raising Cane\'s box combo', p:10.49, was:null, store:'Raising Cane\'s (Omaha)', cats:['food'], sub:'FOOD · GO HERE — OMAHA', for:'a chicken-finger meal in person in Omaha', type:'IN-PERSON · OMAHA, NE', url:'https://www.raisingcanes.com/menu'},
  {t:'DoorDash — $0 delivery fee promo (DashPass)', p:null, was:null, store:'DoorDash', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering food delivery without the delivery fee', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only.'},
  {t:'Keurig K-Express coffee maker', p:35, was:79.99, store:'Walmart', cats:['home','feed'], sub:'HOME', for:'fast single-cup coffee at home', type:'ONLINE'}
 ];
@@ -370,6 +385,7 @@ function dealCard(d){
     <div class="forLine"><b>FOR:</b> ${d.for}</div>
     <div class="storeLine">▸ ${d.sub || ''} · at ${d.store}</div>
     ${d.note ? `<div class="note">${d.note}</div>` : ''}
+    ${d.url ? `<a class="dealLink" href="${d.url}" target="_blank" rel="noopener">VIEW DEAL →</a>` : ''}
   </article>`;
 }
 function renderDeals(){
@@ -400,8 +416,9 @@ function renderDeals(){
 }
 function setThreads(f){ threadsFilter = f; playCat('threads'); splash(CAT_SOUNDS.threads.color); renderDeals(); }
 function renderUpcoming(){
-  document.getElementById('upcomingList').innerHTML = INTEL.map(i =>
-    `<article class="card" style="margin-top:10px"><div class="badges"><span class="badge inperson">${i.tag}</span></div><h3 style="font-size:14px">${i.t}</h3><div class="storeLine">◷ ${i.when}</div></article>`).join('');
+  document.getElementById('upcomingList').innerHTML = `<div class="upList">${INTEL.map(i =>
+    `<div class="upRow"><span class="upName">${i.t}</span><span class="upWhen">◷ ${i.when} — for ${i.for}</span><span class="badge inperson">${i.tag}</span></div>`).join('')}</div>
+    <div class="sectionSub" style="margin-top:8px">Full Intel cards live in the 📡 INTEL tab.</div>`;
 }
 /* countdown to Cyber Monday Nov 30 2026 00:00 CT (UTC-6) */
 const CM_TARGET = Date.UTC(2026, 10, 30, 6, 0, 0);
@@ -496,27 +513,39 @@ const JINGLES = [
 let lastJingle = -1, showTimers = [];
 function padForFreq(f){ if (f < 340) return 0; if (f < 460) return 1; if (f < 600) return 2; return 3; }
 function stopShow(){ showTimers.forEach(clearTimeout); showTimers = []; }
-function playJingle(fromShuffle){
+function playJingle(fromShuffle, opts){
+  opts = opts || {};
+  const pads = opts.pads || showPads;
+  const setStatus = opts.onStatus || (html => { document.getElementById('showStatus').innerHTML = html; });
+  const setEnd = opts.onEnd || (txt => { document.getElementById('showStatus').textContent = txt; });
   stopShow();
   let idx; do { idx = Math.floor(Math.random() * JINGLES.length); } while (JINGLES.length > 1 && idx === lastJingle);
   lastJingle = idx;
   const j = JINGLES[idx], step = 210; let t = 0;
-  document.getElementById('showStatus').innerHTML = `♪ NOW PLAYING — <b>${j.name}</b>`;
+  setStatus(`♪ NOW PLAYING — <b>${j.name}</b>`);
   j.notes.forEach(([f, len]) => {
     showTimers.push(setTimeout(() => {
       tone(f, .22, 'square', .13);
-      const pad = showPads[padForFreq(f)];
-      pad.classList.add('lit'); splash(PADS[padForFreq(f)].color);
-      setTimeout(() => pad.classList.remove('lit'), 200);
+      const pad = pads[padForFreq(f) % pads.length];
+      if (pad){ pad.classList.add('lit'); setTimeout(() => pad.classList.remove('lit'), 200); }
+      splash(PADS[padForFreq(f)].color);
     }, t));
     t += step * len;
   });
-  showTimers.push(setTimeout(() => { document.getElementById('showStatus').textContent = 'Show over. Start it again or shuffle.'; }, t + 100));
+  showTimers.push(setTimeout(() => { setEnd('Show over. Start it again or shuffle.'); }, t + 100));
 }
 document.getElementById('showStart').onclick = () => playJingle(false);
 document.getElementById('showShuffle').onclick = () => playJingle(true);
 document.getElementById('showStop').onclick = () => { stopShow(); document.getElementById('showStatus').textContent = 'Show stopped.'; };
-document.getElementById('jingleBtn2').onclick = () => { openPanel('panel-lightshow'); playJingle(true); };
+document.getElementById('jingleBtn2').onclick = () => {
+  // Play a jingle in place — flash the Fidget Deck's own pads, never switch panels.
+  const fpads = fidgetPads.querySelectorAll('.pad');
+  playJingle(true, {
+    pads: fpads,
+    onStatus: html => toast(html.replace(/<[^>]+>/g, '')),
+    onEnd: () => {}
+  });
+};
 
 /* ---- Sequence Breach (memory) ---- */
 let memSeq = [], memIdx = 0, memPlaying = false, memBest = +(localStorage.getItem('dh_mem_best') || 0);
@@ -721,10 +750,14 @@ document.getElementById('jackIn').onclick = endBoot;
 document.getElementById('skipBoot').onclick = () => { clearInterval(bootTimer); endBoot(); };
 
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'inline-block'; });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
 document.getElementById('installBtn').onclick = async () => {
-  if (deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
-  else toast('To install: open the Chrome ⋮ menu → "Add to Home screen" / "Install app"');
+  if (deferredPrompt){
+    deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
+    document.getElementById('installHelp').classList.remove('open');
+  } else {
+    document.getElementById('installHelp').classList.toggle('open');
+  }
 };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
