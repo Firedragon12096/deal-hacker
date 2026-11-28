@@ -143,6 +143,8 @@ input[type=range]{width:100%;accent-color:var(--purple);margin:10px 0;}
 #lbForm{display:none;margin-top:12px;border:1px dashed var(--gold);border-radius:12px;padding:12px;}
 #lbForm input{width:132px;padding:10px;font-size:20px;letter-spacing:6px;text-transform:uppercase;background:#05020c;color:var(--gold);border:1px solid var(--gold);border-radius:8px;font-family:inherit;text-align:center;}
 footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;line-height:1.7;}
+.disclosure{margin-top:12px;border:1px solid #4c1d95;border-radius:10px;padding:10px 12px;background:rgba(88,28,135,.15);color:#d8b4fe;font-size:12px;line-height:1.6;}
+.disclosure b{color:#fff;letter-spacing:1px;}
 .view{display:none;} .view.open{display:block;}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--panel2);border:1px solid var(--purple);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;z-index:80;transition:transform .3s;max-width:92vw;text-align:center;}
 #toast.show{transform:translateX(-50%) translateY(0);}
@@ -187,6 +189,7 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
 <main>
   <!-- DEALS -->
   <section id="view-deals" class="view open">
+    <div class="disclosure"><b>💲 FULL DISCLOSURE:</b> Some links on this site are affiliate links. If you buy through them, Deal Hacker may earn a small commission — at no extra cost to you. Prices change fast; the store's price at checkout is the real one.</div>
     <div id="spotlight"></div>
     <div id="priceBar"></div>
     <div id="dealArea"></div>
@@ -270,7 +273,7 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
   </section>
 </main>
 
-<footer>DEAL_HACKER // sample launch data — check the store for live prices<br>in-person deals: Omaha, Nebraska only · online deals: anywhere</footer>
+<footer>DEAL_HACKER // sample launch data — check the store for live prices<br>in-person deals: Omaha, Nebraska only · online deals: anywhere<br><br>AFFILIATE DISCLOSURE: Deal Hacker participates in affiliate programs. Some outbound links on this site are affiliate links, which means Deal Hacker may earn a commission if you make a purchase through them, at no additional cost to you. This helps keep the site running. Prices and availability shown here are checked when posted but can change or sell out at any time — the price on the store's site at checkout is the final price.</footer>
 <div id="toast"></div>
 
 <script>
