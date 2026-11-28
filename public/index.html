@@ -136,6 +136,48 @@ input[type=range]{width:100%;accent-color:var(--purple);margin:10px 0;}
 .laneBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
 .laneBtn{height:52px;border-radius:10px;border:2px solid;font-weight:900;color:#fff;background:#0a0518;}
 .laneBtn:active,.laneBtn.lit{filter:brightness(2);}
+/* ---------- EXILED KING (3D) ---------- */
+#ekStage{position:relative;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#160a24;touch-action:none;user-select:none;-webkit-user-select:none;}
+#ekCanvasWrap{width:100%;height:440px;}
+#ekCanvasWrap canvas{display:block;width:100%;height:100%;}
+@media (max-width:560px){ #ekCanvasWrap{height:380px;} }
+#ekHud{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:linear-gradient(180deg,rgba(5,2,12,.85),transparent);font-size:12px;letter-spacing:1px;color:var(--muted);pointer-events:none;z-index:5;}
+#ekHud b{color:#fff;}
+#ekHpWrap{flex:1 1 130px;max-width:210px;height:12px;border:1px solid #7f1d2d;border-radius:999px;background:#2a0a12;overflow:hidden;}
+#ekHpBar{height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .15s;}
+#ekChips{position:absolute;top:44px;left:10px;display:flex;flex-direction:column;gap:6px;z-index:5;pointer-events:none;}
+.ekChip{background:rgba(5,2,12,.78);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;letter-spacing:.5px;min-width:128px;}
+.ekChip .nm{font-weight:900;color:#fff;}
+.ekChip .bar{height:6px;border-radius:999px;background:#241145;margin-top:3px;overflow:hidden;}
+.ekChip .bar i{display:block;height:100%;background:var(--green);}
+.ekChip.fallen{opacity:.55;border-color:#7f1d2d;}
+.ekChip.fallen .nm{color:#f87171;}
+#ekMsg{position:absolute;top:44px;right:10px;max-width:46%;text-align:right;color:#e9d5ff;font-size:12px;letter-spacing:.5px;text-shadow:0 1px 6px #000;z-index:5;pointer-events:none;line-height:1.5;}
+.ekOverlay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:rgba(5,2,12,.82);z-index:8;}
+.ekOverlay.open{display:flex;}
+.ekOverlay h4{margin:0 0 10px;font-size:19px;letter-spacing:3px;color:var(--gold);}
+.ekOverlay p{max-width:520px;color:#e9d5ff;font-size:14px;line-height:1.75;margin:0 0 14px;}
+#ekUpgrades{position:absolute;left:0;right:0;bottom:0;max-height:62%;overflow-y:auto;background:rgba(10,4,24,.96);border-top:1px solid var(--purple);padding:12px;display:none;z-index:7;}
+#ekUpgrades.open{display:block;}
+#ekUpgrades h4{margin:0 0 8px;letter-spacing:2px;font-size:13px;color:var(--gold);}
+.ekUpRow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);}
+.ekUpRow:disabled{opacity:.55;}
+.ekUpRow .ic{font-size:22px;}
+.ekUpRow .inf{flex:1;}
+.ekUpRow .nm{font-weight:900;letter-spacing:1px;font-size:13px;}
+.ekUpRow .ef{color:var(--muted);font-size:11px;line-height:1.45;margin-top:2px;}
+.ekUpRow .cost{font-weight:900;color:var(--gold);font-size:13px;white-space:nowrap;}
+#ekTouch{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:10px;z-index:6;pointer-events:none;}
+#ekJoy{width:104px;height:104px;border-radius:50%;border:2px solid rgba(192,132,252,.5);background:rgba(20,10,46,.4);position:relative;pointer-events:auto;display:none;}
+#ekStage.touch #ekJoy{display:block;}
+#ekJoyKnob{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;background:rgba(168,85,247,.65);border:2px solid #e9d5ff;transform:translate(-50%,-50%);}
+.ekBtns{display:flex;gap:8px;pointer-events:auto;margin-left:auto;}
+.ekBtn{width:62px;height:62px;border-radius:50%;border:2px solid var(--purple);background:rgba(20,10,46,.72);color:#fff;font-weight:900;font-size:11px;letter-spacing:.5px;}
+.ekBtn:active{transform:scale(.94);background:rgba(88,28,135,.85);}
+.ekBtn:disabled{opacity:.45;}
+.ekBtn small{display:block;font-size:9px;color:var(--gold);font-weight:700;}
+#ekFallback{display:none;padding:26px 16px;text-align:center;color:#fca5a5;font-size:13px;line-height:1.7;}
+
 /* leaderboard */
 .lbTable{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;}
 .lbTable td,.lbTable th{padding:7px 6px;border-bottom:1px solid #241145;text-align:left;}
@@ -147,6 +189,14 @@ input[type=range]{width:100%;accent-color:var(--purple);margin:10px 0;}
 footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;line-height:1.7;}
 .disclosure{margin-top:12px;border:1px solid #4c1d95;border-radius:10px;padding:10px 12px;background:rgba(88,28,135,.15);color:#d8b4fe;font-size:12px;line-height:1.6;}
 .disclosure b{color:#fff;letter-spacing:1px;}
+#locBar{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(34,211,238,.06);font-size:12px;line-height:1.6;}
+#locStatus{color:#e9d5ff;font-weight:700;letter-spacing:.5px;}
+.locRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;}
+#locZip{width:110px;padding:9px;font-size:15px;letter-spacing:3px;background:#05020c;color:#fff;border:1px solid var(--purple);border-radius:8px;font-family:inherit;text-align:center;}
+#locOtherWrap{display:none;margin-top:8px;color:var(--muted);cursor:pointer;}
+.badge.nearyou{color:#05020c;background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(74,222,128,.55);}
+.locNote{color:#d8b4fe;border:1px dashed var(--purple);border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6;text-align:center;}
+.locNote a{color:var(--gold);font-weight:800;}
 .view{display:none;} .view.open{display:block;}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--panel2);border:1px solid var(--purple);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;z-index:80;transition:transform .3s;max-width:92vw;text-align:center;}
 #toast.show{transform:translateX(-50%) translateY(0);}
@@ -192,6 +242,16 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
   <!-- DEALS -->
   <section id="view-deals" class="view open">
     <div class="disclosure"><b>💲 FULL DISCLOSURE:</b> Some links on this site are affiliate links. If you buy through them, Deal Hacker may earn a small commission — at no extra cost to you. Prices change fast; the store's price at checkout is the real one.</div>
+    <div id="locBar">
+      <div id="locStatus">📍 In-person deals: all areas shown — set your location to boost deals near you</div>
+      <div class="locRow">
+        <button class="pillBtn" id="locGpsBtn">📍 USE MY LOCATION</button>
+        <input id="locZip" inputmode="numeric" maxlength="5" placeholder="ZIP" autocomplete="off">
+        <button class="pillBtn" id="locZipBtn">SET ZIP</button>
+        <button class="pillBtn" id="locClearBtn" style="display:none">✕ CLEAR</button>
+      </div>
+      <label id="locOtherWrap"><input type="checkbox" id="locShowOther"> Show in-person deals from other cities</label>
+    </div>
     <div id="spotlight"></div>
     <div id="priceBar"></div>
     <div id="dealArea"></div>
@@ -254,13 +314,68 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
       <button class="bigBtn" id="showStop">■ STOP</button>
     </div>
 
+    <div class="panel" id="panel-exile">
+      <h3>👑 EXILED KING — 3D</h3>
+      <div class="sub">A young king, seized from his throne and dumped in the wasteland. Find the other exiles, <b style="color:#fff">SUMMON 2 at random</b> to fight beside you, hunt the beasts for scrap, and rebuild your camp — tower, walls, forge, throne. Survive the waves.<br>
+      🖥️ <b style="color:#fff">WASD / arrows</b> to move · <b style="color:#fff">SPACE</b> to swing · 📱 On phone: joystick + ATK / SUMMON / BUILD buttons.<br>
+      SCORE = waves survived × 100 + kills × 10. The king falling ends the run.</div>
+      <div id="ekStage">
+        <div id="ekCanvasWrap"></div>
+        <div id="ekHud">
+          <span>👑 HP</span>
+          <div id="ekHpWrap"><div id="ekHpBar"></div></div>
+          <span>⚙ SCRAP <b id="ekScrap">0</b></span>
+          <span>WAVE <b id="ekWave">–</b></span>
+          <span id="ekPhase">…</span>
+          <span>EXILES FOUND <b id="ekFound">0/6</b></span>
+        </div>
+        <div id="ekChips"></div>
+        <div id="ekMsg"></div>
+        <div id="ekUpgrades">
+          <h4>🔨 BUILD / UPGRADE — spend scrap (best between waves)</h4>
+          <div id="ekUpList"></div>
+          <button class="pillBtn" id="ekUpClose">✕ CLOSE</button>
+        </div>
+        <div id="ekTouch">
+          <div id="ekJoy"><div id="ekJoyKnob"></div></div>
+          <div class="ekBtns">
+            <button class="ekBtn" id="ekBuildBtn">🔨<small>BUILD</small></button>
+            <button class="ekBtn" id="ekSummonBtn">✦<small>SUMMON</small></button>
+            <button class="ekBtn" id="ekAtkBtn">⚔️<small>ATK</small></button>
+          </div>
+        </div>
+        <div class="ekOverlay" id="ekStory">
+          <h4>👑 EXILED KING</h4>
+          <p id="ekStoryText"></p>
+          <div>
+            <button class="bigBtn" id="ekStoryNext">NEXT ▸</button>
+            <button class="pillBtn" id="ekStorySkip">SKIP STORY ✕</button>
+          </div>
+        </div>
+        <div class="ekOverlay" id="ekOver">
+          <h4>💀 THE KING HAS FALLEN</h4>
+          <p id="ekOverText"></p>
+          <div>
+            <button class="bigBtn" id="ekAgainBtn">↻ MARCH AGAIN</button>
+          </div>
+        </div>
+        <div id="ekFallback">⚠️ 3D failed to load — the wasteland couldn't be rendered (connection or WebGL unavailable).<br>The deals and the other games still work fine. Try reopening this panel.</div>
+      </div>
+      <div style="margin-top:10px">
+        <button class="pillBtn" id="ekStoryBtn">📜 STORY</button>
+        <button class="pillBtn" id="ekRestartBtn">↻ NEW RUN</button>
+      </div>
+    </div>
+
     <div class="panel open" id="panel-board">
       <h3>🏆 TOP HACKERS // HALL OF HACKERS</h3>
-      <div class="sub">One shared board for everyone who visits this site. Land a Top 10 score in Sequence Breach or Rhythm Breach and punch in your initials, arcade style.</div>
+      <div class="sub">One shared board for everyone who visits this site. Land a Top 10 score in Sequence Breach, Rhythm Breach or Exiled King and punch in your initials, arcade style.</div>
       <div class="sectionHead" style="font-size:13px">SEQUENCE BREACH — TOP 10</div>
       <div id="lbMemory"></div>
       <div class="sectionHead" style="font-size:13px">RHYTHM BREACH — TOP 10</div>
       <div id="lbRhythm"></div>
+      <div class="sectionHead" style="font-size:13px">EXILED KING — TOP 10</div>
+      <div id="lbExile"></div>
       <div id="lbForm">
         <div style="color:var(--gold);font-weight:900;letter-spacing:2px">★ NEW HIGH SCORE ★</div>
         <div class="sub" id="lbFormText"></div>
@@ -275,7 +390,7 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
   </section>
 </main>
 
-<footer>DEAL_HACKER // sample launch data — check the store for live prices<br>in-person deals: Omaha, Nebraska only · online deals: anywhere<br><br>AFFILIATE DISCLOSURE: Deal Hacker participates in affiliate programs. Some outbound links on this site are affiliate links, which means Deal Hacker may earn a commission if you make a purchase through them, at no additional cost to you. This helps keep the site running. Prices and availability shown here are checked when posted but can change or sell out at any time — the price on the store's site at checkout is the final price.</footer>
+<footer>DEAL_HACKER // every deal checked against the store's own page — prices can still change, the checkout price is final<br>in-person deals: shown for your area · online deals: anywhere<br><br>AFFILIATE DISCLOSURE: Deal Hacker participates in affiliate programs. Some outbound links on this site are affiliate links, which means Deal Hacker may earn a commission if you make a purchase through them, at no additional cost to you. This helps keep the site running. Prices and availability shown here are checked when posted but can change or sell out at any time — the price on the store's site at checkout is the final price.</footer>
 <div id="toast"></div>
 
 <script>
@@ -317,43 +432,21 @@ function splash(color){
 }
 function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
 
-/* ================= DEAL DATA (sample launch data) ================= */
+/* ================= DEAL DATA (audited 2026-11-28 — every deal checked against its store page) ================= */
 const DEALS = [
- {t:'Razer BlackShark V2 X headset (Xbox version)', p:29.98, was:49.99, store:'Walmart', cats:['feed','tech','gaming'], sub:'HEADSET / AUDIO · IN TECH', for:'a wired gaming headset with memory-foam cushions — easy on the top of your head', type:'ONLINE'},
- {t:'Sony INZONE H9 wireless gaming headset', p:138, was:330, store:'Amazon', cats:['feed','tech','gaming'], sub:'HEADSET / AUDIO · IN TECH', for:'noise-cancelling wireless gaming audio', type:'ONLINE', url:'https://www.amazon.com/dp/B0B1TDHLPT/ref=sr_1_10'},
- {t:'TCL 55" 4K Roku Smart TV', p:168, was:279.99, store:'Walmart', cats:['feed','tech'], sub:'TV · IN TECH', for:'a big 55-inch 4K TV for your room or living room', type:'ONLINE'},
- {t:'Insignia 55" Class F50 Fire TV 4K', p:169.99, was:299.99, store:'Best Buy', cats:['feed','tech'], sub:'TV · IN TECH', for:'a 55-inch 4K smart TV with Fire TV built in', type:'ONLINE', url:'https://www.bestbuy.com/product/insignia-55-class-f50-series-led-4k-uhd-smart-fire-tv/J2FPJKSV76/sku/6607832'},
- {t:'LEGO Star Wars set — build & display', p:49.99, was:69.99, store:'Target', cats:['tech','gaming'], sub:'TOYS — THE REST, IN TECH', for:'a LEGO build for Star Wars fans and collectors', type:'ONLINE'},
- {t:'Mini drone with camera', p:39.99, was:89.99, store:'Amazon', cats:['tech'], sub:'TOYS — THE REST, IN TECH', for:'a beginner drone for flying and filming', type:'ONLINE'},
+ /* ---- AUDITED 2026-11-28: every deal below was checked against its store page. Sample launch deals that could not be verified were removed. ---- */
+ {t:'Insignia 55" Class F50 Fire TV 4K', p:169.99, was:349.99, store:'Best Buy', cats:['feed','tech'], sub:'TV · IN TECH', for:'a 55-inch 4K smart TV with Fire TV built in', type:'ONLINE', url:'https://www.bestbuy.com/product/insignia-55-class-f50-series-led-4k-uhd-smart-fire-tv/J2FPJKSV76/sku/6607832'},
  {t:'Xbox Wireless Controller — Carbon Black', p:49.99, was:64.99, store:'Best Buy', cats:['feed','gaming'], sub:'GAMING', for:'a spare or replacement Xbox controller (works with Series S)', type:'ONLINE', url:'https://www.bestbuy.com/product/microsoft-xbox-wireless-controller-for-xbox-series-x-xbox-series-s-xbox-one-pcs-and-cloud-enabled-devices-carbon-black/JJGXPXQXJY?cmp=RMX'},
- {t:'HyperX Cloud Stinger 2 wired headset', p:29.99, was:49.99, store:'Best Buy', cats:['gaming','tech'], sub:'HEADSET / AUDIO · IN TECH', for:'a light budget gaming headset', type:'ONLINE'},
- {t:'Echo Dot (smart speaker with Alexa)', p:49.99, was:119.99, store:'Amazon', cats:['feed','tech','home'], sub:'TECH', for:'music, timers and smart-home voice control', type:'ONLINE'},
- {t:'Robot vacuum — self-charging', p:149.99, was:299.99, store:'Walmart', cats:['home','tech'], sub:'HOME', for:'hands-off floor cleaning', type:'ONLINE'},
- {t:'Indoor security camera 2-pack', p:59.99, was:99.99, store:'Amazon', cats:['home','tech'], sub:'HOME', for:'keeping an eye on your place from your phone', type:'ONLINE'},
- {t:'Fossil men\'s watch — leather strap', p:79.99, was:150, store:'Kohl\'s', cats:['accessories','guys','threads'], sub:'ACCESSORIES', for:'a classic watch for everyday wear', type:'ONLINE', side:'guys'},
- {t:'Aviator sunglasses — polarized', p:19.99, was:45, store:'Amazon', cats:['accessories','threads'], sub:'ACCESSORIES', for:'shades for driving and sunny days', type:'ONLINE', side:'both'},
- {t:'Women\'s Nike running shoes', p:64.99, was:110, store:'Kohl\'s', cats:['girls','threads'], sub:'FOR HER', for:'women\'s Nike trainers for running and everyday wear', type:'ONLINE', side:'girls'},
- {t:'adidas women\'s leggings', p:24.99, was:45, store:'adidas', cats:['girls','threads'], sub:'FOR HER', for:'soft stretch leggings for workouts or lounging', type:'ONLINE', side:'girls'},
- {t:'Hello Kitty plush — large', p:14.99, was:29.99, store:'Target', cats:['girls'], sub:'FOR HER', for:'a cute Sanrio plush for Hello Kitty fans', type:'ONLINE', side:'girls'},
- {t:'Lip oil + press-on nail set', p:10.43, was:16, store:'Hot Topic', cats:['girls'], sub:'BEAUTY', for:'a quick makeup-and-nails glow-up kit', type:'ONLINE', side:'girls'},
- {t:'Men\'s Nike Air Max sneakers', p:89.99, was:140, store:'Foot Locker', cats:['guys','threads'], sub:'FOR HIM', for:'men\'s cushioned everyday sneakers', type:'ONLINE', side:'guys'},
- {t:'Men\'s grooming kit — beard & trim', p:21.99, was:39.99, store:'Target', cats:['guys'], sub:'FOR HIM', for:'beard trimming and grooming basics', type:'ONLINE', side:'guys'},
- {t:'Cordless drill driver kit', p:59.99, was:99.99, store:'Home Depot', cats:['guys','home'], sub:'FOR HIM', for:'DIY jobs and fixing stuff around the house', type:'ONLINE', side:'guys'},
- {t:'Nike hoodies — extra 25% off with code', p:null, was:null, store:'Nike', cats:['threads'], sub:'ALL THREADS', for:'hoodies and fleece for guys and girls', type:'ONLINE', side:'both', note:'Percent-off deal — no single set price, shows under ALL PRICES only.'},
- {t:'Jordan sneakers — select styles on sale', p:119.99, was:180, store:'Finish Line', cats:['threads','gaming'], sub:'ALL THREADS', for:'Jordan kicks for collectors and everyday wear', type:'ONLINE', side:'both'},
- {t:'GameStop Pro Deals — pre-owned game sale', p:19.99, was:39.99, store:'GameStop (Omaha)', cats:['gaming'], sub:'GAMING', for:'cheap pre-owned games — in store in Omaha', type:'IN-PERSON · OMAHA, NE'},
- {t:'Domino\'s — 50% off menu-price pizzas (online order)', p:null, was:null, store:'Domino\'s', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering pizza online at half price', type:'ONLINE', note:'Percent-off deal — shows under ALL PRICES only.'},
- {t:'Raising Cane\'s box combo', p:10.49, was:null, store:'Raising Cane\'s (Omaha)', cats:['food'], sub:'FOOD · GO HERE — OMAHA', for:'a chicken-finger meal in person in Omaha', type:'IN-PERSON · OMAHA, NE', url:'https://www.raisingcanes.com/menu'},
- {t:'DoorDash — $0 delivery fee promo (DashPass)', p:null, was:null, store:'DoorDash', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering food delivery without the delivery fee', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only.'},
- {t:'Keurig K-Express coffee maker', p:35, was:79.99, store:'Walmart', cats:['home','feed'], sub:'HOME', for:'fast single-cup coffee at home', type:'ONLINE'},
- /* ---- New verified deals (researched + live-checked 2026-11-27) ---- */
+ {t:'Raising Cane\'s box combo', p:null, was:null, store:'Raising Cane\'s (Omaha)', cats:['food'], sub:'FOOD · GO HERE — OMAHA', for:'a chicken-finger meal in person in Omaha', type:'IN-PERSON · OMAHA, NE', city:'Omaha', state:'NE', note:'The official menu lists the Box Combo but posts no prices — typical Omaha price is about $12 and varies by location. Menu linked below.', url:'https://www.raisingcanes.com/menu'},
+ {t:'DoorDash — $0 delivery fee promo (DashPass)', p:null, was:null, store:'DoorDash', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering food delivery without the delivery fee — DashPass members get $0 delivery fees on eligible orders (confirmed on DoorDash\'s official help page)', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only.', url:'https://help.doordash.com/en-us/consumers/article/what-is-dashpass?ref=blog.giift.com'},
+ /* ---- Verified deals (researched + live-checked 2026-11-27, re-audited 2026-11-28) ---- */
  {t:'Ray-Ban Emma sunglasses (RB4167) — women\'s cat-eye', p:78.11, was:152, store:'Macy\'s', cats:['feed','accessories','girls','threads'], sub:'ACCESSORIES', for:'genuine Ray-Ban shades — cat-eye frames for sunny days and road trips', type:'ONLINE', side:'girls', url:'https://www.macys.com/shop/product/ray-ban-womens-emma-sunglasses-rb4167?ID=616260&tdp=cm_app~zMCOM-NAVAPP~xcm_zone~zPDP_ZONE_J~xcm_choiceId~zcidM01MBN-03c00dbe-e0bc-41fb-a920-9822ea4b9536%40H7%40customers%2Balso%2Bshopped%2428295%2424497592~xcm_pos~zPos8~xcm_srcCatID~z118&swatchColor=Light Brown'},
  {t:'Sophie Miller 14k gold-over-silver heart link necklace', p:66, was:275, store:'Kohl\'s', cats:['feed','girls','accessories','threads'], sub:'ACCESSORIES', for:'a sparkly cubic-zirconia heart necklace — gift-ready fine jewelry', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $82.50 sale price before the coupon.', url:'https://www.kohls.com/product/prd-1446348/sophie-miller-14k-gold-over-silver-cubic-zirconia-heart-link-necklace.jsp?skuid=94194024'},
  {t:'Stella Grace sterling silver pearl & diamond accent pendant', p:84, was:350, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a freshwater pearl pendant necklace in sterling silver — classy gift pick', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $105 sale price before the coupon.', url:'https://www.kohls.com/product/prd-575587/sterling-silver-freshwater-cultured-pearl-diamond-accent-pendant.jsp?skuid=90695044'},
  {t:'Gemminded sterling silver black onyx pendant necklace', p:72, was:300, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a black onyx cushion-cut pendant — matches the Deal Hacker black/purple vibe', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $90 sale price before the coupon.', url:'https://www.kohls.com/product/prd-5283940/gemminded-sterling-silver-black-onyx-cushion-cut-pendant-necklace.jsp?skuid=78296654'},
  {t:'BISSELL Little Green Mini cordless carpet cleaner', p:69.99, was:129, store:'Kohl\'s', cats:['feed','home'], sub:'HOME', for:'a cordless mini carpet/upholstery cleaner for spills, pets and car seats', type:'ONLINE', url:'https://www.kohls.com/product/prd-8626768/bissell-little-green-mini-cordless-portable-carpet-cleaner.jsp'},
  {t:'Lenovo ThinkCentre M90a Gen 6 — 24" all-in-one PC', p:1679, was:4029, store:'Lenovo', cats:['tech','home'], sub:'TECH', for:'a 24-inch all-in-one desktop PC (Core Ultra) for work, school or a home office', type:'ONLINE', note:'Doorbuster price at Lenovo — their listed Est. Value for this config is $4,029.', url:'https://www.lenovo.com/us/en/p/desktops/thinkcentre/m-series-aio/lenovo-thinkcentre-m90a-gen-6-24-inch-intel/13at001kus'},
- /* ---- Bulk-up batch (researched + live-checked 2026-11-28) ---- */
+ /* ---- Bulk-up batch (researched + live-checked 2026-11-28, re-audited 2026-11-28) ---- */
  {t:'Turtle Beach Stealth 600 wireless headset (Xbox, Black)', p:94.99, was:109.99, store:'Best Buy', cats:['gaming','tech'], sub:'HEADSET / AUDIO · IN TECH', for:'a wireless Xbox headset with memory-foam ear cushions — easy on the top of your head, no cable to fight', type:'ONLINE', url:'https://www.bestbuy.com/product/turtle-beach-stealth-600-wireless-over-ear-multiplatform-gaming-headset-for-xbox-series-xs-xbox-one-ps5-ps4-pc-mobile-black/JXK5HF4LQV'},
  {t:'Sony WH-1000XM5 wireless noise-cancelling headphones (Black)', p:169.99, was:398, store:'Best Buy', cats:['feed','tech'], sub:'HEADSET / AUDIO · IN TECH', for:'top-tier noise-cancelling headphones for music, travel and shutting the world out', type:'ONLINE', url:'https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG'},
  {t:'Meta Quest 3S 128GB VR headset (White)', p:297.49, was:349.99, store:'Best Buy', cats:['gaming','tech'], sub:'GAMING', for:'a standalone VR headset — no console or PC needed — bundled with GOLF+ and 1,800 in-game credits', type:'ONLINE', url:'https://www.bestbuy.com/product/meta-quest-3s-128gb--virtual-reality-vr-headset-includes-golf--tpc-sawgrass-course-and-1800-in-game-credits-white/J3LHRV8HL7/sku/6622623'},
@@ -365,13 +458,33 @@ const DEALS = [
  {t:'Ray-Ban New Wayfarer sunglasses (RB2132)', p:125, was:178, store:'Macy\'s', cats:['accessories','threads'], sub:'ACCESSORIES', for:'genuine Ray-Ban Wayfarer shades — the classic frames, for driving and sunny days', type:'ONLINE', side:'both', img:'https://slimages.macysassets.com/is/image/MCY/products/4/optimized/24073534_fpx.tif?wid=600&fmt=jpeg', url:'https://www.macys.com/shop/product/ray-ban-unisex-new-wayfarer-sunglasses-rb2132?ID=616188&CategoryID=58128&swatchColor=Blue%2FGrey'},
  {t:'Sonoma Goods For Life Eisleyy women\'s ankle boots', p:15.99, was:59.99, store:'Kohl\'s', cats:['girls','threads'], sub:'FOR HER', for:'women\'s ankle boots that dress up or down — comfy enough for all day on your feet', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s standard extra 20% off coupon applied — $19.99 sale price before the coupon.', url:'https://www.kohls.com/product/prd-6931202/sonoma-goods-for-life-eisleyy-womens-ankle-boots.jsp'},
  {t:'MultiSac Zippy crossbody bag — women\'s', p:22, was:55, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a compact crossbody bag with tons of pockets and card slots to keep everything organized', type:'ONLINE', side:'girls', note:'Kohl\'s online offer price at check time — Black Friday prices move fast; the store\'s checkout price is final.', url:'https://www.kohls.com/product/prd-3732403/womens-multisac-zippy-crossbody-bag.jsp?skuid=31082847'},
- {t:'Omaha Steaks Butcher\'s Favorites package (28 items)', p:140, was:null, store:'Omaha Steaks', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'a 28-item freezer pack — sirloin filets, chicken breasts, pork chops, burgers, ground beef, kielbasa and caramel apple tartlets, shipped to your door', type:'ONLINE', url:'https://www.omahasteaks.com/product/82760'}
+ {t:'Omaha Steaks Butcher\'s Favorites package (28 items)', p:140, was:null, store:'Omaha Steaks', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'a 28-item freezer pack — sirloin filets, chicken breasts, pork chops, burgers, ground beef, kielbasa and caramel apple tartlets, shipped to your door', type:'ONLINE', url:'https://www.omahasteaks.com/product/82760'},
+ /* ---- DoorDash + McDonald's additions (verified on official pages 2026-11-28) ---- */
+ {t:'DoorDash DashPass — free trial for new users', p:null, was:null, store:'DoorDash', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'trying DashPass free — $0 delivery fees on eligible orders during the trial; it auto-renews into a paid plan unless you cancel', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only. Free trial is for users who have not tried DashPass before, per DoorDash\'s official help page.', url:'https://help.doordash.com/en-us/consumers/article/what-is-dashpass?ref=blog.giift.com'},
+ {t:'McDonald\'s — FREE medium Fries with any $1+ purchase (app deal)', img:'https://s7d1.scene7.com/is/image/mcdonalds/COM_1PUB_AugMassOfferFreeFries:1-column-desktop?resmode=sharp2', p:null, was:null, store:'McDonald\'s', cats:['food','feed'], sub:'FOOD · ORDER IN THE APP', for:'free medium fries when you spend $1 or more in the McDonald\'s app — McDonald\'s app and Rewards opt-in required, once a week thru 12/31/26, pickup only (excludes McDelivery)', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only. Official deal from McDonald\'s own deals page; participating locations only.', url:'https://www.mcdonalds.com/us/en-us/deals.html'},
+ {t:'McDonald\'s — $2 Breakfast Sandwich (app deal)', img:'https://s7d1.scene7.com/is/image/mcdonalds/COM_1PUB_Aug%20MassSandwich:1-column-desktop?resmode=sharp2', p:2, was:null, store:'McDonald\'s', cats:['food'], sub:'FOOD · ORDER IN THE APP', for:'a $2 breakfast sandwich in the McDonald\'s app — Egg McMuffin, Bacon, Egg & Cheese Biscuit, Sausage, Egg & Cheese McGriddles and more; app and Rewards opt-in required, once a week thru 12/31/26, excludes delivery', type:'ONLINE', note:'Official deal from McDonald\'s own deals page; participating locations only.', url:'https://www.mcdonalds.com/us/en-us/deals.html'},
+ {t:'McDonald\'s — Quarter Pounder with Cheese Meal for $8 (app deal)', img:'https://s7d1.scene7.com/is/image/mcdonalds/1PUB_McD_TQ_QPC_2336x1040:1-column-desktop?resmode=sharp2', p:8, was:null, store:'McDonald\'s', cats:['food'], sub:'FOOD · ORDER IN THE APP', for:'a Quarter Pounder with Cheese meal with a Coke and medium fries for $8 in the McDonald\'s app — limited time, not valid for delivery', type:'ONLINE', note:'Official deal from McDonald\'s own deals page; prices and participation may vary.', url:'https://www.mcdonalds.com/us/en-us/deals.html'},
+ /* ---- Hy-Vee + Costco additions (verified on official pages 2026-11-28) ---- */
+ {t:'Hy-Vee PERKS — free membership: free delivery on $75+ grocery orders', p:null, was:null, store:'Hy-Vee', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'free Hy-Vee grocery delivery on orders $75+ with the free PERKS membership — plus member-only PERKS prices, digital coupons and Fuel Saver fuel discounts (all stated on Hy-Vee\'s own PERKS page)', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only. PERKS is completely free to join, per Hy-Vee.', url:'https://www.hy-vee.com/perks'},
+ {t:'Keurig K-Cup pods 80-count (Donut Shop / McCafé) — Costco member price', img:'https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:be621f30-bdcc-43e2-8be0-a9812b01f66c/as/b2c5670_us261116_Keurig.avif', p:31.99, was:39.99, store:'Costco', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'an 80-count box of Keurig K-Cup pods (The Original Donut Shop and/or McCafé) at Costco\'s member-only savings price — COSTCO MEMBERSHIP REQUIRED to buy at this price', type:'ONLINE', note:'Price from Costco\'s official Member-Only Warehouse Savings page ($8 off, limit 5, warehouse & online). Costco membership required — online non-member orders may carry a surcharge.', url:'https://www.costco.com/o/-/warehouse-savings'},
+ {t:'Starbucks K-Cup pods 72-count (Pike Place / French Roast) — Costco member price', img:'https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:a5797366-dfb3-428d-b499-229fc84e3b5c/as/b2c3072-us241120-dec-MVM_usStarbucksKcups.avif', p:35.99, was:44.99, store:'Costco', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'a 72-count box of Starbucks K-Cup pods (Pike Place Roast and/or French Roast) at Costco\'s member-only savings price — COSTCO MEMBERSHIP REQUIRED to buy at this price', type:'ONLINE', note:'Price from Costco\'s official Member-Only Warehouse Savings page ($9 off, limit 5, warehouse & online). Costco membership required — online non-member orders may carry a surcharge.', url:'https://www.costco.com/o/-/warehouse-savings'},
+ /* ---- Bulk-up batch 2: NEW stores (verified on each store's own page 2026-11-28) ---- */
+ {t:'Instant Pot 6-Qt 9-in-1 Pressure Cooker Bundle', p:59.99, was:139.99, store:'Target', cats:['feed','home'], sub:'HOME', for:'a 9-in-1 pressure cooker that also slow-cooks, steams and makes rice — bundle pack with extra accessories included', type:'ONLINE', url:'https://www.target.com/p/instant-pot-6qt-9-in-1-pressure-cooker-bundle/-/A-90571185'},
+ {t:'Gourmia 6-Qt Digital Window Air Fryer', p:39.99, was:69.99, store:'Target', cats:['feed','home'], sub:'HOME', for:'a family-size 6-quart air fryer with a viewing window and 12 presets — crispy fries and wings with way less oil', type:'ONLINE', url:'https://www.target.com/p/gourmia-6-qt-digital-window-air-fryer-with-12-presets-38-guided-cooking-black/-/A-89110863'},
+ {t:'Baseus Bowie MC2 open-ear wireless earbuds', img:'https://d3gqasl9vmjfd8.cloudfront.net/281f001e-7840-48e3-8b6b-87ad6ed0e73c.png', p:43.99, was:79.99, store:'Woot!', cats:['feed','tech'], sub:'TECH', for:'open-ear earbuds that rest outside your ears, so you hear your music and the room at the same time — brand new condition', type:'ONLINE', url:'https://sellout.woot.com/offers/baseus-bowie-mc2-open-ear-earbuds-0'},
+ {t:'JARGOU 3-in-1 charging station for Apple devices', img:'https://d3gqasl9vmjfd8.cloudfront.net/9c331d22-aa8e-4633-a573-e34c7ae4eeaa.png', p:14.99, was:29.99, store:'Woot!', cats:['tech'], sub:'TECH', for:'one stand that charges your iPhone, Apple Watch and AirPods all at the same time — brand new condition', type:'ONLINE', url:'https://sellout.woot.com/offers/jargou-3-in-1-charging-station-for-apple-3'},
+ {t:'Anker Nano 45W USB-C charger with 6-ft cable', p:25.99, was:null, store:'Newegg', cats:['tech'], sub:'TECH', for:'a small 45W fast charger for phones, tablets and USB-C laptops — 6-foot cable included in the box', type:'ONLINE', url:'https://www.newegg.com/p/359-00D8-002T7'},
+ {t:'Samsung Galaxy Buds3 FE wireless earbuds (Black)', p:99.99, was:149.99, store:'Samsung', cats:['tech'], sub:'TECH', for:'wireless earbuds with active noise cancelling and Galaxy AI features, sold direct by Samsung', type:'ONLINE', url:'https://www.samsung.com/us/mobile-audio/galaxy-buds3-fe/buy/galaxy-buds3-fe-black-sku-sm-r420nzkaxar/'},
+ {t:'\'47 Los Angeles Lakers Black Friday hoodie — men\'s', p:49.98, was:85, store:'Dick\'s Sporting Goods', cats:['guys','threads'], sub:'FOR HIM', for:'a soft fleece Lakers pullover hoodie for game days and cold nights', type:'ONLINE', side:'guys', url:'https://www.dickssportinggoods.com/p/47-mens-los-angeles-lakers-black-friday-hoodie-2647xmfangxwri0xfvh1c?sku=28698166'},
+ {t:'Hello Kitty plush ear fuzzy oversized hoodie', img:'https://cdn.media.amplience.net/s/hottopic/36596444_hi?$product_image_main_thumbnail_2x$&fmt=auto', p:34.93, was:49.90, store:'Hot Topic', cats:['girls','threads'], sub:'FOR HER', for:'a fuzzy pink Hello Kitty hoodie with plush ears and her signature bow on the hood — one size fits most', type:'ONLINE', side:'girls', url:'https://www.hottopic.com/product/hello-kitty-plush-ear-fuzzy-oversized-hoodie/36596450.html'},
+ {t:'8BitDo Arcade Stick for Xbox (White)', img:'https://d3gqasl9vmjfd8.cloudfront.net/f104ba32-3dd9-4656-95fb-e9c00ece3804.png', p:99.99, was:119.99, store:'Woot!', cats:['gaming'], sub:'GAMING', for:'an officially licensed wireless arcade fight stick for Xbox Series X|S, Xbox One and PC — works with Series S, brand new condition', type:'ONLINE', url:'https://sellout.woot.com/offers/8bitdo-arcade-stick-for-xbox-0'},
+ {t:'Wendy\'s $7.99 combo — Dave\'s Single, fries & drink', p:7.99, was:null, store:'Wendy\'s', cats:['food'], sub:'FOOD · COMBO DEAL', for:'a Dave\'s Single burger with small fries and a small drink for $7.99 — no coupon or app offer needed, per Wendy\'s own site', type:'ONLINE', note:'Limited time; price and participation may vary by location, per Wendy\'s.', url:'https://www.wendys.com/'},
+ {t:'Taco Bell Rewards — free welcome reward in the app', p:null, was:null, store:'Taco Bell', cats:['food'], sub:'FOOD · ORDER IN THE APP', for:'a free menu item just for joining Taco Bell Rewards — you pick your free reward when you sign up in the app', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only. Free reward is for new Taco Bell Rewards members, per Taco Bell\'s official offers page.', url:'https://www.tacobell.com/offers-and-deals'}
 ];
 const INTEL = [
- {t:'Cyber Monday — Amazon double drop', when:'Drops at midnight & 8 a.m. PT, Mon Nov 30', tag:'MON NOV 30', for:'general deals'},
- {t:'Xbox Black Friday Sale — last days', when:'Nov 19 at 9 p.m. PT – Dec 2', tag:'ENDS DEC 2', for:'digital Xbox games (Series S friendly)'},
- {t:'Target Cyber Monday preview', when:'Starts Sun Nov 29', tag:'SUN NOV 29', for:'toys, tech and home'},
- {t:'GameStop winter sale teaser', when:'Expected early December', tag:'DEC', for:'games and accessories'}
+ {t:'Cyber Monday — Amazon double drop', when:'Drops at midnight & 8 a.m. PT, Mon Nov 30', tag:'MON NOV 30', for:'general deals', src:'https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026'},
+ {t:'Xbox Black Friday Sale — last days', when:'Nov 19 at 9 p.m. PT – Dec 2', tag:'ENDS DEC 2', for:'digital Xbox games (Series S friendly)', src:'https://news.xbox.com/en-us/2026/11/16/xbox-black-friday-sale-2026/'},
+ {t:'Target Cyber Monday', when:'Starts Mon Nov 30 at 2 a.m. CT — online only, up to 50% off', tag:'MON NOV 30', for:'toys, tech and home', src:'https://corporate.target.com/press/release/2026/11/target-s-cyber-monday-sale-helps-families-save-big-on-thousands-of-must-have-gifts'}
 ];
 
 /* ================= NAV / TABS ================= */
@@ -417,6 +530,110 @@ const priceBar = document.getElementById('priceBar');
 });
 function passesPrice(d){ return d.p === null ? priceCap === Infinity : d.p <= priceCap; }
 function money(n){ return n === null ? 'SEE STORE' : '$' + (Number.isInteger(n) ? n : n.toFixed(2)); }
+/* ================= LOCATION (in-person deals near the visitor) ================= */
+let userLoc = null;
+try{ userLoc = JSON.parse(localStorage.getItem('dh_loc') || 'null'); }catch(e){ userLoc = null; }
+let showOtherCities = false;
+function isInPerson(d){ return !d.type.startsWith('ONLINE'); }
+function locMatch(d){ // 2 = same city, 1 = same state, 0 = no match (online deals always 0)
+  if (!userLoc || !isInPerson(d)) return 0;
+  if (d.city && userLoc.city && d.city.toLowerCase() === String(userLoc.city).toLowerCase()) return 2;
+  if (d.state && userLoc.state && d.state.toUpperCase() === String(userLoc.state).toUpperCase()) return 1;
+  return 0;
+}
+function locVisible(d){
+  if (!isInPerson(d) || !userLoc) return true; // online deals are NEVER location-filtered
+  if (!userLoc.city && !userLoc.state) return true; // location set but unresolved (GPS w/o city/state) — don't hide anything
+  return locMatch(d) > 0 || showOtherCities;
+}
+function sortForLoc(list){ // stable: matching in-person deals float above everything else in the section
+  if (!userLoc) return list;
+  return list.slice().sort((a, b) => locMatch(b) - locMatch(a));
+}
+function locNoteHtml(preLoc){
+  if (!userLoc || (!userLoc.city && !userLoc.state) || !preLoc.some(isInPerson)) return '';
+  const matched = preLoc.filter(d => isInPerson(d) && locMatch(d) > 0);
+  const hidden = preLoc.filter(d => isInPerson(d) && locMatch(d) === 0);
+  if (!matched.length)
+    return `<div class="locNote">📍 No in-person deals hacked near ${userLoc.label} yet — all online deals below work everywhere. In-person coverage grows city by city.${hidden.length ? `<br><a href="#" onclick="toggleOtherCities(event)">Show in-person deals from other cities</a>` : ''}</div>`;
+  if (hidden.length && !showOtherCities)
+    return `<div class="locNote">📍 Showing in-person deals near ${userLoc.label} — ${hidden.length} from other cities hidden. <a href="#" onclick="toggleOtherCities(event)">Show in-person deals from other cities</a></div>`;
+  return '';
+}
+function toggleOtherCities(e){
+  if (e) e.preventDefault();
+  showOtherCities = true;
+  const cb = document.getElementById('locShowOther'); if (cb) cb.checked = true;
+  renderDeals();
+}
+function renderLocBar(){
+  const st = document.getElementById('locStatus'); if (!st) return;
+  document.getElementById('locClearBtn').style.display = userLoc ? '' : 'none';
+  document.getElementById('locOtherWrap').style.display = userLoc ? 'block' : 'none';
+  st.textContent = userLoc
+    ? `📍 Showing in-person deals near: ${userLoc.label}`
+    : '📍 In-person deals: all areas shown — set your location to boost deals near you';
+}
+function saveLoc(loc){
+  userLoc = loc; showOtherCities = false;
+  const cb = document.getElementById('locShowOther'); if (cb) cb.checked = false;
+  try{ localStorage.setItem('dh_loc', JSON.stringify(loc)); }catch(e){}
+  renderLocBar(); renderDeals();
+}
+async function setLocByZip(zip){
+  zip = (zip || '').trim();
+  if (!/^\d{5}$/.test(zip)){ toast('Enter a 5-digit ZIP code'); return; }
+  const loc = {zip, city:null, state:null, label:'ZIP ' + zip};
+  try{
+    const r = await fetch('https://api.zippopotam.us/us/' + zip);
+    if (r.ok){
+      const j = await r.json(), pl = j.places && j.places[0];
+      if (pl){ loc.city = pl['place name']; loc.state = pl['state abbreviation']; loc.label = loc.city + ', ' + loc.state; }
+    }
+  }catch(e){ /* resolution failed — keep the ZIP itself as the label */ }
+  saveLoc(loc); toast('📍 Location set: ' + loc.label);
+}
+const US_STATE_ABBR = {Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY','District of Columbia':'DC'};
+function setLocByGps(){
+  if (!navigator.geolocation){ toast('GPS not available here — type your ZIP instead'); return; }
+  toast('📍 Locating…');
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    const loc = {lat, lon, city:null, state:null, label:'your GPS location'};
+    try{ // primary: BigDataCloud free client API (browser-side)
+      const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+      if (r.ok){
+        const j = await r.json();
+        loc.city = j.city || j.locality || null;
+        loc.state = j.principalSubdivisionCode ? String(j.principalSubdivisionCode).split('-').pop() : null;
+      }
+    }catch(e){ /* fall through to fallback resolver */ }
+    if (!loc.city){ // fallback: OpenStreetMap Nominatim (verified live)
+      try{
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+        if (r.ok){
+          const j = await r.json(), a = j.address || {};
+          loc.city = a.city || a.town || a.village || null;
+          loc.state = a.state ? (US_STATE_ABBR[a.state] || null) : null;
+        }
+      }catch(e){ /* resolution failed — coords are stored, label stays plain */ }
+    }
+    if (loc.city) loc.label = loc.city + (loc.state ? ', ' + loc.state : '');
+    saveLoc(loc); toast('📍 Location set: ' + loc.label);
+  }, () => { toast('Location not shared — type your ZIP instead'); }, {timeout:10000});
+}
+document.getElementById('locGpsBtn').onclick = () => { tone(880,.08); setLocByGps(); };
+document.getElementById('locZipBtn').onclick = () => { tone(880,.08); setLocByZip(document.getElementById('locZip').value); };
+document.getElementById('locZip').addEventListener('keydown', e => { if (e.key === 'Enter') setLocByZip(e.target.value); });
+document.getElementById('locClearBtn').onclick = () => {
+  userLoc = null; showOtherCities = false;
+  try{ localStorage.removeItem('dh_loc'); }catch(e){}
+  document.getElementById('locZip').value = '';
+  const cb = document.getElementById('locShowOther'); if (cb) cb.checked = false;
+  renderLocBar(); renderDeals(); toast('📍 Location cleared — showing all areas');
+};
+document.getElementById('locShowOther').onchange = e => { showOtherCities = e.target.checked; renderDeals(); };
+renderLocBar();
 /* ---- MEGA DEAL logic (data-driven) ---- */
 const MEGA_MIN = 70; // % off at/above which a deal gets the MEGA treatment
 function offPct(d){ return (d.p !== null && d.was) ? Math.round((1 - d.p/d.was) * 100) : null; }
@@ -447,7 +664,7 @@ function dealCard(d){
   const mega = isMega(d);
   return `<article class="card${mega ? ' mega' : ''}">
     ${dealImgTag(d)}
-    <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${off ? `<span class="badge off">-${off}%</span>` : ''}${mega ? `<span class="badge mega">🔥 MEGA DEAL — ${off}% OFF</span>` : ''}</div>
+    <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${isInPerson(d) && userLoc && locMatch(d) > 0 ? `<span class="badge nearyou">📍 NEAR YOU</span>` : ''}${off ? `<span class="badge off">-${off}%</span>` : ''}${mega ? `<span class="badge mega">🔥 MEGA DEAL — ${off}% OFF</span>` : ''}</div>
     <h3>${d.t}</h3>
     <div class="priceRow"><span class="price">${money(d.p)}</span>${d.was ? `<span class="was">$${d.was}</span>` : ''}${off ? `<span style="color:var(--green);font-size:12px">save $${(d.was - d.p).toFixed(2).replace(/\.00$/,'')}</span>` : ''}</div>
     <div class="forLine"><b>FOR:</b> ${d.for}</div>
@@ -462,11 +679,12 @@ function renderDeals(){
   if (activeTab === 'intel'){
     area.innerHTML = `<div class="sectionHead">~/incoming_transmissions</div>
       <div class="sectionSub">Deals that have not started yet, with the date each one starts. Not live yet — Intel isn't price-filtered.</div>
-      <div class="grid">${INTEL.map(i => `<article class="card"><img class="dealImg" src="/art-fallback.jpg" alt="" loading="lazy" onerror="imgFallback(this)"><div class="badges"><span class="badge online">● UPCOMING</span><span class="badge inperson">${i.tag}</span></div><h3>${i.t}</h3><div class="forLine"><b>FOR:</b> ${i.for}</div><div class="storeLine">◷ ${i.when}</div></article>`).join('')}</div>`;
+      <div class="grid">${INTEL.map(i => `<article class="card"><img class="dealImg" src="/art-fallback.jpg" alt="" loading="lazy" onerror="imgFallback(this)"><div class="badges"><span class="badge online">● UPCOMING</span><span class="badge inperson">${i.tag}</span></div><h3>${i.t}</h3><div class="forLine"><b>FOR:</b> ${i.for}</div><div class="storeLine">◷ ${i.when}</div>${i.src ? `<a class="dealLink" href="${i.src}" target="_blank" rel="noopener">SOURCE →</a>` : ''}</article>`).join('')}</div>`;
     renderUpcoming(); return;
   }
   if (activeTab === 'threads'){
-    const list = DEALS.filter(d => d.cats.includes('threads') && passesPrice(d) && (threadsFilter==='both' || d.side===threadsFilter || d.side==='both'));
+    const preLoc = DEALS.filter(d => d.cats.includes('threads') && passesPrice(d) && (threadsFilter==='both' || d.side===threadsFilter || d.side==='both'));
+    const list = sortForLoc(preLoc.filter(locVisible));
     area.innerHTML = `<div class="sectionHead">~/all_threads</div>
       <div class="sectionSub">Clothes, shoes and accessories — guys and girls mixed. Girls and Guys keep their own tabs too.</div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
@@ -474,13 +692,16 @@ function renderDeals(){
         <button class="priceBtn ${threadsFilter==='girls'?'active':''}" onclick="setThreads('girls')">💜 GIRLS ONLY</button>
         <button class="priceBtn ${threadsFilter==='guys'?'active':''}" onclick="setThreads('guys')">🔵 GUYS ONLY</button>
       </div>
-      ${list.length ? `<div class="grid">${list.map(dealCard).join('')}</div>` : `<div class="emptyNote">No threads deals at this filter in the launch data.</div>`}`;
+      ${locNoteHtml(preLoc)}
+      ${list.length ? `<div class="grid">${list.map(dealCard).join('')}</div>` : `<div class="emptyNote">No threads deals at this filter on the board right now.</div>`}`;
     renderUpcoming(); return;
   }
-  const list = DEALS.filter(d => d.cats.includes(activeTab) && passesPrice(d));
+  const preLoc = DEALS.filter(d => d.cats.includes(activeTab) && passesPrice(d));
+  const list = sortForLoc(preLoc.filter(locVisible));
   const tab = TABS.find(t => t.id === activeTab);
   area.innerHTML = `<div class="sectionHead">~/${activeTab}</div>
-    ${list.length ? `<div class="grid">${list.map(dealCard).join('')}</div>` : `<div class="emptyNote">No ${tab.label} deals ${priceCap===Infinity ? '' : 'at this price cap '}in the launch data.<br>Try ALL PRICES or another tab.</div>`}`;
+    ${locNoteHtml(preLoc)}
+    ${list.length ? `<div class="grid">${list.map(dealCard).join('')}</div>` : `<div class="emptyNote">No ${tab.label} deals ${priceCap===Infinity ? '' : 'at this price cap '}on the board right now.<br>Try ALL PRICES or another tab.</div>`}`;
   renderUpcoming();
 }
 function setThreads(f){ threadsFilter = f; playCat('threads'); splash(CAT_SOUNDS.threads.color); renderDeals(); }
@@ -532,6 +753,7 @@ const GAMES = [
   {icon:'🎸', title:'RHYTHM BREACH', desc:'Tap falling packets at the firewall line.', panel:'panel-rhythm', cat:'tech'},
   {icon:'👆', title:'FREE JACK-IN', desc:'Free-tap lights and noises. No rules.', panel:'panel-free', cat:'feed'},
   {icon:'🌈', title:'SIGNAL LIGHT SHOW', desc:'Random jingle + flashing pads.', panel:'panel-lightshow', cat:'threads'},
+  {icon:'👑', title:'EXILED KING 3D', desc:'A young king, exiled to the wasteland. Summon allies, build, survive the waves.', panel:'panel-exile', cat:'gaming'},
   {icon:'🏆', title:'TOP HACKERS', desc:'The shared leaderboard. Compete.', panel:'panel-board', cat:'intel'}
 ];
 const gameGrid = document.getElementById('gameGrid');
@@ -746,6 +968,7 @@ function renderBoard(elId, rows){
 async function refreshBoards(){
   renderBoard('lbMemory', await fetchBoard('memory'));
   renderBoard('lbRhythm', await fetchBoard('rhythm'));
+  renderBoard('lbExile', await fetchBoard('exile'));
 }
 // Called ONLY at game end (memory: breach failed; rhythm: track finished).
 // Checks the current board for the mode first — fetchBoard returns the shared
@@ -764,7 +987,8 @@ async function offerScore(mode, score, detail){
     return false;
   }
   pendingScore = {mode, score, detail};
-  document.getElementById('lbFormText').textContent = `${mode === 'memory' ? 'Sequence Breach' : 'Rhythm Breach'} — score ${score}. Enter 1–4 initials:`;
+  const MODE_NAMES = {memory:'Sequence Breach', rhythm:'Rhythm Breach', exile:'Exiled King'};
+  document.getElementById('lbFormText').textContent = `${MODE_NAMES[mode] || mode} — score ${score}. Enter 1–4 initials:`;
   document.getElementById('lbForm').style.display = 'block';
   openPanel('panel-board');
   return true;
@@ -807,7 +1031,7 @@ document.getElementById('soundToggle').onclick = (e) => {
   e.target.textContent = soundOn ? '🔊 SOUND: ON' : '🔇 SOUND: OFF';
   if (soundOn) tone(880, .1);
 };
-const BOOT_LINES = ['> establishing secure connection…', '> bypassing paywalls… OK', '> scanning 24 stores… OK', '> Omaha in-person filter… ENGAGED', '> loading hacker games… OK', '> ALL SYSTEMS HOT'];
+const BOOT_LINES = ['> establishing secure connection…', '> bypassing paywalls… OK', '> scanning 24 stores… OK', '> location-based deal filter… READY', '> loading hacker games… OK', '> ALL SYSTEMS HOT'];
 const term = document.getElementById('bootTerm');
 let bi = 0;
 const bootTimer = setInterval(() => {
@@ -830,6 +1054,964 @@ document.getElementById('installBtn').onclick = async () => {
 };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
+<script>
+'use strict';
+/* ================= EXILED KING — pure game logic (no DOM / no THREE) =================
+   Kept separate so the summon / wave / upgrade / score math can be unit-tested
+   headlessly. The 3D engine below consumes EK_LOGIC. */
+const EK_LOGIC = (() => {
+  /* The exile pool. The king finds them at camps in the wasteland; SUMMON
+     calls 2 at random from the found pool. */
+  const EXILES = [
+    {id:'blade',   name:'KAEL',   cls:'Blade',         color:0x4ade80, hp:75,  dmg:9,  range:2.3,  atkCd:0.45, speed:8.6, ranged:false, taunt:false, blurb:'A duelist exiled for winning. Very fast sword.'},
+    {id:'shield',  name:'BRANNA', cls:'Shieldbearer',  color:0x60a5fa, hp:170, dmg:6,  range:2.1,  atkCd:0.80, speed:6.4, ranged:false, taunt:true,  blurb:'A wall with a heartbeat. Beasts go for her first.'},
+    {id:'archer',  name:'LYSSA',  cls:'Archer',        color:0xf472b6, hp:55,  dmg:8,  range:12.0, atkCd:0.90, speed:7.6, ranged:true,  taunt:false, blurb:'Banished for outshooting the royal guard. Fights from range.'},
+    {id:'brute',   name:'GORATH', cls:'Brute',         color:0xfb923c, hp:145, dmg:19, range:2.5,  atkCd:1.10, speed:5.8, ranged:false, taunt:false, blurb:'Slow. Enormous. Hits like a falling gate.'},
+    {id:'spear',   name:'TOMAS',  cls:'Spearman',      color:0x22d3ee, hp:95,  dmg:11, range:3.4,  atkCd:0.70, speed:7.2, ranged:false, taunt:false, blurb:'Long spear — strikes before beasts get close.'},
+    {id:'daggers', name:'WREN',   cls:'Dual Daggers',  color:0xc084fc, hp:50,  dmg:6,  range:1.9,  atkCd:0.28, speed:9.6, ranged:false, taunt:false, blurb:'Two knives, zero patience. Fragile but relentless.'}
+  ];
+  const EXILE_BY_ID = {};
+  EXILES.forEach(e => { EXILE_BY_ID[e.id] = e; });
+
+  /* Camps in the world; walking to one finds its exiles. First camp teaches
+     the system (a melee pair), later camps round out the pool. */
+  const CAMPS = [
+    {id:'camp1', gives:['blade','shield']},
+    {id:'camp2', gives:['archer','brute']},
+    {id:'camp3', gives:['spear','daggers']}
+  ];
+
+  /* Pick `count` distinct exiles at random from the found/eligible ids.
+     rng is injectable for testing; defaults to Math.random. */
+  function pickSummons(eligibleIds, count = 2, rng = Math.random){
+    const pool = [...new Set(eligibleIds)].filter(id => EXILE_BY_ID[id]);
+    for (let i = pool.length - 1; i > 0; i--){
+      const j = Math.floor(rng() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, Math.min(count, pool.length));
+  }
+
+  /* Wasteland beasts. hp scales with wave via waveComp(). */
+  const BEASTS = {
+    biter:  {name:'Ash Biter',   hp:22, dmg:6,  speed:6.6, scrap:4,  atkCd:0.70, range:1.8, ranged:false},
+    mauler: {name:'Dune Mauler', hp:95, dmg:16, speed:3.7, scrap:10, atkCd:1.20, range:2.4, ranged:false},
+    spitter:{name:'Venom Spitter', hp:38, dmg:8, speed:4.6, scrap:6, atkCd:1.60, range:10.0, ranged:true}
+  };
+  /* Wave composition: escalating count + mix, HP scaling. Returns
+     {list:[type...], hpScale}. Alive-cap is enforced by the engine's
+     spawn queue, not here. */
+  function waveComp(n){
+    const count = 3 + n * 2;
+    const list = [];
+    for (let i = 0; i < count; i++){
+      let type = 'biter';
+      if (n >= 2 && i % 5 === 4) type = 'mauler';
+      else if (n >= 3 && i % 4 === 3) type = 'spitter';
+      list.push(type);
+    }
+    return {list, hpScale: 1 + (n - 1) * 0.18};
+  }
+  function waveBonus(n){ return 10 + n * 2; } // scrap for clearing wave n
+
+  /* Buildings / upgrades. Costs and per-level effects are shown on the
+     upgrade buttons in-game. */
+  const UPGRADES = {
+    tower:  {name:'WATCHTOWER',  icon:'🗼', max:3, costs:[30, 60, 110],
+             effect: lv => lv === 0 ? 'Build a turret: auto-fires at beasts near camp' : `Turret damage ${6 + 5 * lv} / shot, fires every 0.75s`},
+    walls:  {name:'WALLS',       icon:'🧱', max:3, costs:[25, 50, 90],
+             effect: lv => lv === 0 ? 'Raise wall segments around camp — beasts must chew through' : `${wallSegments(lv)} segments · ${wallHp(lv)} HP each · rebuilt every wave`},
+    forge:  {name:'FORGE',       icon:'🔥', max:3, costs:[35, 70, 120],
+             effect: lv => `+${lv * 3} damage for the king and every exile`},
+    throne: {name:'THRONE HALL', icon:'👑', max:3, costs:[30, 65, 110],
+             effect: lv => `+${lv * 25} max HP · regen ${ (lv * 0.8).toFixed(1) } HP/s for the king`}
+  };
+  function wallSegments(level){ return level <= 0 ? 0 : 4 + level * 3; } // L1=7, L2=10, L3=13 around the camp ring
+  function wallHp(level){ return 40 + 35 * level; }
+  function turretDamage(level){ return level <= 0 ? 0 : 6 + 5 * level; }
+  function forgeBonus(level){ return level * 3; }
+  function throneMaxHp(level){ return 100 + level * 25; }
+  function throneRegen(level){ return level * 0.8; }
+
+  /* Score: displayed on the game panel. */
+  function scoreFor(wavesSurvived, kills){ return wavesSurvived * 100 + kills * 10; }
+
+  return {EXILES, EXILE_BY_ID, CAMPS, pickSummons, BEASTS, waveComp, waveBonus,
+          UPGRADES, wallSegments, wallHp, turretDamage, forgeBonus, throneMaxHp, throneRegen, scoreFor};
+})();
+</script>
+
+<script>
+'use strict';
+/* ================= EXILED KING — 3D engine (Three.js, lazy-loaded) =================
+   Three.js is only fetched when this panel is first opened; if the CDN or
+   WebGL fails, the panel shows a fallback message and the rest of the site
+   is untouched. Rendering pauses whenever the panel isn't visible. */
+const EKGame = (() => {
+  const L = EK_LOGIC;
+  const $ = id => document.getElementById(id);
+  const stage = $('ekStage'), wrap = $('ekCanvasWrap');
+
+  /* ---------- state ---------- */
+  let T = null;                 // THREE namespace once loaded
+  let loadState = 'idle';       // idle | loading | ready | failed
+  let scene, camera, renderer, campLight, forgeLight, towerOrb;
+  let raf = null, lastT = 0, elapsed = 0;
+  let started = false;          // a run has begun (post-story)
+  let storySeen = false;
+  let mode = 'story';           // story | play | over
+  let storyIdx = 0;
+
+  const ARENA = 42, CAMP_R = 7.5, MAX_ALIVE = 14, CALM_TIME = 14, SUMMON_CD = 18;
+
+  let king = null;              // {g, hp, atkCd, swingT, face}
+  let exilesActive = [];        // {def, g, hp, maxHp, atkCd, dead, deathT}
+  let found = new Set();        // exile ids found at camps
+  let fallen = new Set();       // exiles fallen this wave (return next wave)
+  let campsFound = new Set();
+  let beasts = [];              // {type, def, g, hp, maxHp, atkCd, barFg}
+  let shots = [];               // projectiles {g, vel, dmg, ally, ttl}
+  let tracers = [];             // {g, ttl}
+  let wallSegs = [];            // {g, hp, maxHp}
+  let campMarkers = [];         // {pos, ring, def}
+  let spawnQueue = [], spawnT = 0, hpScale = 1;
+  let scrap = 0, kills = 0, wave = 0, wavesSurvived = 0;
+  let phase = 'calm', phaseT = 6;   // first calm is short; story gates the start anyway
+  let upgrades = {tower:0, walls:0, forge:0, throne:0};
+  let summonCd = 0, turretCd = 0;
+  let buildings = {};           // refs for upgrade visuals {hall, towerTop, forgeGlow...}
+  const keys = {};
+  const joy = {on:false, dx:0, dy:0, id:null};
+
+  /* ---------- material / geometry caches ---------- */
+  const matCache = new Map(), geoCache = new Map();
+  function mat(color, opts){
+    const k = color + '|' + (opts && opts.e ? opts.e : '') + '|' + (opts && opts.basic ? 'b' : 'l');
+    if (!matCache.has(k)){
+      let m;
+      if (opts && opts.basic) m = new T.MeshBasicMaterial({color});
+      else { m = new T.MeshLambertMaterial({color}); if (opts && opts.e) m.emissive = new T.Color(opts.e); }
+      matCache.set(k, m);
+    }
+    return matCache.get(k);
+  }
+  function geo(kind){
+    if (!geoCache.has(kind)){
+      let g;
+      if (kind === 'box') g = new T.BoxGeometry(1,1,1);
+      else if (kind === 'sph') g = new T.SphereGeometry(0.5, 10, 8);
+      else if (kind === 'cone') g = new T.ConeGeometry(0.5, 1, 8);
+      else if (kind === 'cyl') g = new T.CylinderGeometry(0.5, 0.5, 1, 8);
+      else if (kind === 'rock') g = new T.DodecahedronGeometry(0.6);
+      geoCache.set(kind, g);
+    }
+    return geoCache.get(kind);
+  }
+  function part(parent, kind, color, sx, sy, sz, x, y, z, opts){
+    const m = new T.Mesh(geo(kind), mat(color, opts));
+    m.scale.set(sx, sy, sz); m.position.set(x, y, z);
+    parent.add(m); return m;
+  }
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  /* ---------- world ---------- */
+  function buildWorld(){
+    scene = new T.Scene();
+    scene.background = new T.Color(0x1c0b2a);
+    scene.fog = new T.FogExp2(0x2a1230, 0.0105);
+    camera = new T.PerspectiveCamera(50, 1, 0.1, 300);
+
+    scene.add(new T.HemisphereLight(0x9a6ae0, 0x3a2415, 0.75));
+    const sun = new T.DirectionalLight(0xff9a3c, 1.15);
+    sun.position.set(34, 42, 12); scene.add(sun);
+    campLight = new T.PointLight(0xa855f7, 1.3, 34); campLight.position.set(0, 6, 0); scene.add(campLight);
+    forgeLight = new T.PointLight(0xff6a00, 0.0, 12); forgeLight.position.set(-4.5, 1.6, 3); scene.add(forgeLight);
+
+    // cracked ash ground + darker patches
+    const ground = new T.Mesh(new T.CircleGeometry(48, 36), mat(0x6e5844));
+    ground.rotation.x = -Math.PI / 2; scene.add(ground);
+    for (let i = 0; i < 42; i++){
+      const p = new T.Mesh(new T.CircleGeometry(rand(0.8, 2.6), 7), mat(Math.random() < 0.5 ? 0x59452f : 0x7d6248));
+      p.rotation.x = -Math.PI / 2;
+      const a = rand(0, Math.PI * 2), r = rand(2, 45);
+      p.position.set(Math.cos(a) * r, 0.02, Math.sin(a) * r);
+      scene.add(p);
+    }
+    // camp pad
+    const pad = new T.Mesh(new T.CircleGeometry(CAMP_R + 1.2, 24), mat(0x2a1650));
+    pad.rotation.x = -Math.PI / 2; pad.position.y = 0.03; scene.add(pad);
+
+    // rocks, dead trees, ruins
+    for (let i = 0; i < 26; i++){
+      const a = rand(0, Math.PI * 2), r = rand(11, 44);
+      const rock = new T.Mesh(geo('rock'), mat(0x5c5348));
+      const s = rand(0.7, 2.6); rock.scale.set(s, s * rand(0.6, 1), s);
+      rock.position.set(Math.cos(a) * r, s * 0.3, Math.sin(a) * r);
+      rock.rotation.set(rand(0, 3), rand(0, 3), rand(0, 3));
+      scene.add(rock);
+    }
+    for (let i = 0; i < 12; i++){
+      const a = rand(0, Math.PI * 2), r = rand(13, 43);
+      const tree = new T.Group();
+      part(tree, 'cyl', 0x3d2c1e, 0.35, rand(2.4, 3.6), 0.35, 0, 1.4, 0);
+      const br = part(tree, 'cyl', 0x3d2c1e, 0.14, 1.6, 0.14, 0.5, 2.9, 0); br.rotation.z = -0.8;
+      const br2 = part(tree, 'cyl', 0x3d2c1e, 0.12, 1.2, 0.12, -0.45, 3.2, 0.2); br2.rotation.z = 0.9;
+      tree.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+      scene.add(tree);
+    }
+    for (let i = 0; i < 6; i++){ // ruined pillars at the edges
+      const a = (i / 6) * Math.PI * 2 + 0.4;
+      const ruin = new T.Group();
+      part(ruin, 'box', 0x6b5a49, 1.4, rand(2, 4.6), 1.4, 0, 1.4, 0);
+      part(ruin, 'box', 0x77644e, 2.2, 0.5, 2.2, 0, 0.25, 0);
+      ruin.position.set(Math.cos(a) * 33, 0, Math.sin(a) * 33);
+      ruin.rotation.y = rand(0, 3);
+      scene.add(ruin);
+    }
+    buildCamp();
+    buildCamps();
+  }
+
+  function buildCamp(){
+    const camp = new T.Group(); scene.add(camp);
+    // Throne hall (grows with THRONE upgrades)
+    const hall = new T.Group();
+    part(hall, 'box', 0x4a3566, 4.2, 2.6, 3.2, 0, 1.3, 0);
+    const roof = part(hall, 'cone', 0x2c1a4d, 5.6, 1.8, 4.4, 0, 3.5, 0); roof.rotation.y = Math.PI / 4;
+    part(hall, 'box', 0xfbbf24, 0.5, 0.9, 0.12, 0, 1.1, 1.66, {basic:false});
+    hall.position.set(-3.6, 0, -3.6); camp.add(hall);
+    // Watchtower (grows with TOWER upgrades; orb appears at L1+)
+    const tower = new T.Group();
+    part(tower, 'cyl', 0x4f3a26, 1.1, 4.2, 1.1, 0, 2.1, 0);
+    part(tower, 'box', 0x5f4630, 2.0, 0.9, 2.0, 0, 4.6, 0);
+    towerOrb = part(tower, 'sph', 0x22d3ee, 0.65, 0.65, 0.65, 0, 5.5, 0, {basic:true});
+    towerOrb.visible = false;
+    tower.position.set(4.6, 0, -3.2); camp.add(tower);
+    // Forge (glows with FORGE upgrades)
+    const forge = new T.Group();
+    part(forge, 'box', 0x3f3a44, 2.2, 1.4, 1.8, 0, 0.7, 0);
+    part(forge, 'cyl', 0x2e2a33, 0.5, 1.8, 0.5, 0.6, 2.1, 0);
+    const glow = part(forge, 'box', 0xff6a00, 1.2, 0.5, 0.1, 0, 0.75, 0.95, {basic:true});
+    glow.visible = false;
+    forge.position.set(-4.6, 0, 3.2); camp.add(forge);
+    // King's tent
+    const tent = new T.Group();
+    const tp = part(tent, 'cone', 0x7c3aed, 2.6, 2.0, 2.6, 0, 1.0, 0); tp.rotation.y = Math.PI / 4;
+    tent.position.set(3.8, 0, 3.8); camp.add(tent);
+    buildings = {hall, tower, forge, forgeGlow: glow};
+  }
+
+  function applyBuildingVisuals(){
+    if (!buildings.hall) return;
+    const hs = 1 + upgrades.throne * 0.16;
+    buildings.hall.scale.set(hs, hs, hs);
+    buildings.tower.scale.y = 1 + upgrades.tower * 0.22;
+    towerOrb.visible = upgrades.tower >= 1;
+    buildings.forgeGlow.visible = upgrades.forge >= 1;
+    buildings.forge.scale.setScalar(1 + upgrades.forge * 0.10);
+    forgeLight.intensity = upgrades.forge >= 1 ? 0.9 + upgrades.forge * 0.25 : 0;
+  }
+
+  function buildWalls(){
+    wallSegs.forEach(w => scene.remove(w.g));
+    wallSegs = [];
+    const n = L.wallSegments(upgrades.walls);
+    if (!n) return;
+    const hp = L.wallHp(upgrades.walls), h = 1.1 + upgrades.walls * 0.3;
+    for (let i = 0; i < n; i++){
+      const a = (i / n) * Math.PI * 2 + 0.26; // offset leaves a gate gap feel
+      const g = new T.Group();
+      part(g, 'box', 0x6d5433, 3.1, h, 0.55, 0, h / 2, 0);
+      part(g, 'box', 0x8a6c42, 3.3, 0.28, 0.7, 0, h + 0.1, 0);
+      g.position.set(Math.cos(a) * CAMP_R, 0, Math.sin(a) * CAMP_R);
+      g.rotation.y = -a + Math.PI / 2;
+      scene.add(g);
+      wallSegs.push({g, hp, maxHp: hp});
+    }
+  }
+
+  function buildCamps(){
+    const pos = [[11, 7], [-21, -15], [23, -21]];
+    L.CAMPS.forEach((c, i) => {
+      const g = new T.Group();
+      const ring = new T.Mesh(new T.RingGeometry(1.7, 2.15, 24), new T.MeshBasicMaterial({color:0xfbbf24, side:T.DoubleSide, transparent:true, opacity:0.9}));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.06; g.add(ring);
+      part(g, 'cyl', 0x4f3a26, 0.16, 3.4, 0.16, 0, 1.7, 0);
+      part(g, 'box', 0xa855f7, 1.5, 0.9, 0.06, 0.78, 2.8, 0);
+      const tp = part(g, 'cone', 0x8a6d3b, 2.4, 1.7, 2.4, -1.6, 0.85, 0.8); tp.rotation.y = Math.PI / 4;
+      g.position.set(pos[i][0], 0, pos[i][1]);
+      scene.add(g);
+      campMarkers.push({def: c, g, ring, x: pos[i][0], z: pos[i][1], found: false});
+    });
+  }
+
+  /* ---------- characters ---------- */
+  function buildKing(){
+    const g = new T.Group();
+    part(g, 'cone', 0x7c3aed, 1.7, 1.8, 1.7, 0, 0.9, 0);            // cloak
+    part(g, 'sph', 0xe8b08a, 0.68, 0.68, 0.68, 0, 2.0, 0);           // head
+    part(g, 'cyl', 0xfbbf24, 0.62, 0.26, 0.62, 0, 2.32, 0);          // crown band
+    for (let i = 0; i < 4; i++){
+      const a = i * Math.PI / 2;
+      part(g, 'cone', 0xfbbf24, 0.16, 0.3, 0.16, Math.cos(a) * 0.26, 2.55, Math.sin(a) * 0.26);
+    }
+    const pivot = new T.Group(); pivot.position.set(0.55, 1.45, 0); g.add(pivot);
+    part(pivot, 'box', 0xd7dde8, 0.1, 1.05, 0.2, 0, 0.55, 0);        // blade
+    part(pivot, 'box', 0xfbbf24, 0.34, 0.1, 0.3, 0, 0.05, 0);         // guard
+    pivot.rotation.x = -0.5;
+    g.position.set(0, 0, 4.5);
+    scene.add(g);
+    return {g, pivot, hp: L.throneMaxHp(0), atkCd: 0, swingT: 0, face: 0};
+  }
+
+  function buildExileMesh(def){
+    const g = new T.Group();
+    part(g, 'cyl', def.color, 0.95, 1.25, 0.95, 0, 0.85, 0);         // body
+    part(g, 'sph', 0xd9a077, 0.6, 0.6, 0.6, 0, 1.85, 0);             // head
+    part(g, 'cyl', 0x1f1633, 0.66, 0.3, 0.66, 0, 2.12, 0);           // hood/cap
+    if (def.id === 'blade') part(g, 'box', 0xd7dde8, 0.09, 1.0, 0.18, 0.55, 1.1, 0);
+    else if (def.id === 'shield'){ part(g, 'box', 0x3b5bdb, 0.16, 1.5, 1.05, 0, 1.0, 0.55); part(g, 'box', 0xd7dde8, 0.09, 0.7, 0.16, 0.55, 1.0, 0); }
+    else if (def.id === 'archer'){ const bow = new T.Mesh(new T.TorusGeometry(0.55, 0.05, 6, 14, Math.PI), mat(0x8a6d3b)); bow.position.set(0.55, 1.25, 0); bow.rotation.z = -Math.PI / 2; g.add(bow); }
+    else if (def.id === 'brute'){ part(g, 'box', 0x8a6d3b, 0.28, 1.25, 0.28, 0.6, 1.15, 0); g.scale.setScalar(1.3); }
+    else if (def.id === 'spear'){ part(g, 'cyl', 0x8a6d3b, 0.07, 2.6, 0.07, 0.5, 1.3, 0); part(g, 'cone', 0xd7dde8, 0.16, 0.45, 0.16, 0.5, 2.8, 0); }
+    else if (def.id === 'daggers'){ part(g, 'box', 0xd7dde8, 0.07, 0.55, 0.13, 0.5, 1.0, 0); part(g, 'box', 0xd7dde8, 0.07, 0.55, 0.13, -0.5, 1.0, 0); }
+    return g;
+  }
+
+  function buildBeastMesh(type){
+    const g = new T.Group();
+    let barY = 2.0;
+    if (type === 'biter'){
+      part(g, 'box', 0xb3543a, 0.95, 0.62, 1.35, 0, 0.62, 0);
+      part(g, 'box', 0x8f3d27, 0.7, 0.5, 0.55, 0, 0.72, 0.85);
+      part(g, 'sph', 0xff2222, 0.13, 0.13, 0.13, 0.2, 0.85, 1.12, {basic:true});
+      part(g, 'sph', 0xff2222, 0.13, 0.13, 0.13, -0.2, 0.85, 1.12, {basic:true});
+      part(g, 'cone', 0x8f3d27, 0.5, 0.8, 0.2, 0, 0.8, -0.9);
+      barY = 1.6;
+    } else if (type === 'mauler'){
+      part(g, 'box', 0x7a3b2e, 1.9, 1.45, 2.5, 0, 1.05, 0);
+      part(g, 'box', 0x63301f, 1.3, 0.95, 0.9, 0, 1.25, 1.55);
+      part(g, 'sph', 0xff2222, 0.16, 0.16, 0.16, 0.35, 1.45, 1.98, {basic:true});
+      part(g, 'sph', 0xff2222, 0.16, 0.16, 0.16, -0.35, 1.45, 1.98, {basic:true});
+      const h1 = part(g, 'cone', 0xd8cfc0, 0.22, 0.8, 0.22, 0.75, 2.0, 1.3); h1.rotation.z = -0.5;
+      const h2 = part(g, 'cone', 0xd8cfc0, 0.22, 0.8, 0.22, -0.75, 2.0, 1.3); h2.rotation.z = 0.5;
+      barY = 2.6;
+    } else { // spitter
+      part(g, 'box', 0x5f8f4e, 1.1, 1.0, 1.45, 0, 0.85, 0);
+      part(g, 'sph', 0x4c7a3f, 0.72, 0.72, 0.72, 0, 1.35, 0.6);
+      part(g, 'sph', 0x7ee787, 0.3, 0.3, 0.3, 0, 1.2, 1.25, {basic:true});
+      barY = 2.2;
+    }
+    // hp bar: two sprites (dark backing + green fill)
+    const bg = new T.Sprite(new T.SpriteMaterial({color:0x3d0a12}));
+    bg.scale.set(1.7, 0.2, 1); bg.position.y = barY;
+    const fg = new T.Sprite(new T.SpriteMaterial({color:0x4ade80}));
+    fg.scale.set(1.7, 0.2, 1); fg.position.y = barY; fg.position.z = 0.01;
+    bg.visible = fg.visible = false;
+    g.add(bg); g.add(fg);
+    return {g, fg};
+  }
+
+  function spawnBeast(type){
+    const def = L.BEASTS[type];
+    const {g, fg} = buildBeastMesh(type);
+    const a = rand(0, Math.PI * 2);
+    g.position.set(Math.cos(a) * 40, 0, Math.sin(a) * 40);
+    scene.add(g);
+    const hp = Math.round(def.hp * hpScale);
+    beasts.push({type, def, g, fg, hp, maxHp: hp, atkCd: rand(0.2, 0.7), bob: rand(0, 6)});
+  }
+
+  function spawnShot(fromPos, targetPos, dmg, ally, color, speed){
+    const g = new T.Mesh(geo('sph'), mat(color, {basic:true}));
+    g.scale.setScalar(ally ? 0.34 : 0.44);
+    g.position.copy(fromPos); g.position.y = 1.3;
+    scene.add(g);
+    const vel = targetPos.clone().sub(fromPos); vel.y = 0;
+    vel.normalize().multiplyScalar(speed || 22);
+    shots.push({g, vel, dmg, ally, ttl: 2.2});
+  }
+
+  function tracer(from, to, color){
+    const dir = to.clone().sub(from); const len = dir.length();
+    const g = new T.Mesh(geo('box'), mat(color, {basic:true}));
+    g.scale.set(0.09, 0.09, len);
+    g.position.copy(from).addScaledVector(dir, 0.5); g.position.y = from.y;
+    g.lookAt(to.x, from.y, to.z);
+    scene.add(g);
+    tracers.push({g, ttl: 0.09});
+  }
+
+  /* ---------- combat ---------- */
+  function dmgBonus(){ return L.forgeBonus(upgrades.forge); }
+
+  function hurtBeast(b, dmg){
+    b.hp -= dmg;
+    b.fg.visible = true; b.g.children.forEach(c => { if (c.isSprite) c.visible = true; });
+    b.fg.scale.x = 1.7 * Math.max(0, b.hp / b.maxHp);
+    if (b.hp <= 0 && !b.dead){
+      b.dead = true;
+      scrap += b.def.scrap; kills++;
+      tone(1250, .06, 'sine', .09); tone(880, .09, 'sine', .08, .04);
+      scene.remove(b.g);
+      beasts = beasts.filter(x => x !== b);
+      updateHud();
+    }
+  }
+  function hurtKing(dmg){
+    if (mode !== 'play') return;
+    king.hp -= dmg;
+    tone(72, .16, 'sawtooth', .13);
+    if (king.hp <= 0){ king.hp = 0; gameOver(); }
+    updateHud();
+  }
+  function hurtExile(e, dmg){
+    e.hp -= dmg;
+    if (e.hp <= 0 && !e.dead){
+      e.dead = true; e.deathT = 0; e.hp = 0;
+      fallen.add(e.def.id);
+      e.g.rotation.x = -Math.PI / 2; e.g.position.y = 0.25;
+      tone(140, .3, 'sawtooth', .12);
+      msg(`${e.def.name} has fallen — returns next wave.`);
+    }
+    renderChips();
+  }
+  function hurtWall(w, dmg){
+    w.hp -= dmg;
+    const f = Math.max(0, w.hp / w.maxHp);
+    w.g.children.forEach(c => { c.material = mat(f > 0.35 ? 0x6d5433 : 0x54401f); });
+    if (w.hp <= 0){ scene.remove(w.g); wallSegs = wallSegs.filter(x => x !== w); tone(90, .2, 'sawtooth', .1); }
+  }
+
+  function kingAttack(){
+    if (!king || king.atkCd > 0 || mode !== 'play') return;
+    king.atkCd = 0.55; king.swingT = 0.22;
+    tone(190, .09, 'sawtooth', .10, 0, 60);
+    const dmg = 12 + dmgBonus();
+    const kp = king.g.position;
+    [...beasts].forEach(b => {
+      const d = b.g.position.distanceTo(kp);
+      if (d > 2.9) return;
+      const dir = b.g.position.clone().sub(kp); dir.y = 0; dir.normalize();
+      const facing = new T.Vector3(Math.sin(king.face), 0, Math.cos(king.face));
+      if (dir.dot(facing) > 0.05) hurtBeast(b, dmg);
+    });
+  }
+
+  /* ---------- summon ---------- */
+  function eligibleSummons(){
+    return [...found].filter(id => !fallen.has(id));
+  }
+  function doSummon(){
+    if (mode !== 'play') return;
+    if (summonCd > 0){ msg(`Summon recharging — ${Math.ceil(summonCd)}s`); return; }
+    const elig = eligibleSummons();
+    if (!elig.length){
+      msg(found.size ? 'Your fallen exiles return next wave.' : 'No exiles found yet — walk to a glowing camp ring 🔆');
+      tone(160, .15, 'square', .1);
+      return;
+    }
+    // dismiss current party, call 2 at random from the found pool
+    exilesActive.forEach(e => scene.remove(e.g));
+    exilesActive = [];
+    const picks = L.pickSummons(elig, 2);
+    picks.forEach((id, i) => {
+      const def = L.EXILE_BY_ID[id];
+      const g = buildExileMesh(def);
+      const a = king.face + (i === 0 ? 2.4 : -2.4);
+      g.position.set(king.g.position.x + Math.sin(a) * 2.2, 0, king.g.position.z + Math.cos(a) * 2.2);
+      scene.add(g);
+      exilesActive.push({def, g, hp: def.hp, maxHp: def.hp, atkCd: rand(0.1, 0.4), dead: false, deathT: 0, slot: i});
+    });
+    summonCd = SUMMON_CD;
+    [523, 659, 784, 1046].forEach((f, i) => tone(f, .12, 'square', .11, i * .07));
+    splash('#a855f7');
+    msg(`Summoned: ${picks.map(id => L.EXILE_BY_ID[id].name).join(' + ')}`);
+    renderChips(); updateHud();
+  }
+
+  /* ---------- waves ---------- */
+  function startWave(){
+    wave++;
+    const comp = L.waveComp(wave);
+    spawnQueue = [...comp.list]; hpScale = comp.hpScale;
+    phase = 'wave';
+    fallen.clear();                    // fallen exiles are summonable again
+    buildWalls();                      // walls rebuilt each wave
+    tone(110, .35, 'sawtooth', .12); tone(147, .3, 'sawtooth', .1, .12);
+    msg(`⚠ WAVE ${wave} — ${spawnQueue.length} beasts inbound!`);
+    updateHud();
+  }
+  function endWave(){
+    wavesSurvived = wave;
+    const bonus = L.waveBonus(wave);
+    scrap += bonus;
+    phase = 'calm'; phaseT = CALM_TIME;
+    msg(`Wave ${wave} cleared! +${bonus} scrap bonus. Build, summon, breathe.`);
+    [392, 523, 659].forEach((f, i) => tone(f, .12, 'square', .1, i * .08));
+    updateHud();
+  }
+
+  function gameOver(){
+    mode = 'over';
+    const score = L.scoreFor(wavesSurvived, kills);
+    $('ekOverText').innerHTML =
+      `The wasteland keeps its king — for now.<br><br>` +
+      `Waves survived: <b>${wavesSurvived}</b> · Beasts slain: <b>${kills}</b><br>` +
+      `SCORE = ${wavesSurvived} × 100 + ${kills} × 10 = <b style="color:var(--gold)">${score}</b>`;
+    $('ekOver').classList.add('open');
+    tone(98, .5, 'sawtooth', .13); tone(65, .7, 'sawtooth', .11, .25);
+    if (typeof offerScore === 'function') offerScore('exile', score, `WAVE ${wavesSurvived}`);
+  }
+
+  /* ---------- upgrades ---------- */
+  function renderUpgrades(){
+    const list = $('ekUpList'); list.innerHTML = '';
+    Object.entries(L.UPGRADES).forEach(([key, u]) => {
+      const lv = upgrades[key];
+      const maxed = lv >= u.max;
+      const cost = maxed ? null : u.costs[lv];
+      const b = document.createElement('button');
+      b.className = 'ekUpRow';
+      b.disabled = maxed || scrap < cost;
+      b.innerHTML = `<span class="ic">${u.icon}</span><span class="inf"><span class="nm">${u.name} · LV ${lv}${maxed ? ' (MAX)' : ''}</span><span class="ef" style="display:block">${u.effect(lv)}${maxed ? '' : `<br>Next: ${u.effect(lv + 1)}`}</span></span><span class="cost">${maxed ? '—' : cost + ' ⚙'}</span>`;
+      b.onclick = () => buyUpgrade(key);
+      list.appendChild(b);
+    });
+  }
+  function buyUpgrade(key){
+    const u = L.UPGRADES[key], lv = upgrades[key];
+    if (lv >= u.max || scrap < u.costs[lv]) return;
+    scrap -= u.costs[lv];
+    upgrades[key]++;
+    tone(740, .09, 'square', .11); tone(988, .12, 'square', .11, .07);
+    if (key === 'throne' && king){
+      const newMax = L.throneMaxHp(upgrades.throne);
+      king.hp += (newMax - L.throneMaxHp(lv));
+    }
+    if (key === 'walls') buildWalls();
+    applyBuildingVisuals();
+    msg(`${u.name} upgraded to LV ${upgrades[key]}!`);
+    renderUpgrades(); updateHud();
+  }
+
+  /* ---------- HUD / messages ---------- */
+  let msgTimer = null;
+  function msg(t){
+    $('ekMsg').textContent = t;
+    clearTimeout(msgTimer);
+    msgTimer = setTimeout(() => { $('ekMsg').textContent = ''; }, 5200);
+  }
+  function updateHud(){
+    if (!king) return;
+    const maxHp = L.throneMaxHp(upgrades.throne);
+    $('ekHpBar').style.width = Math.max(0, king.hp / maxHp * 100) + '%';
+    $('ekScrap').textContent = scrap;
+    $('ekWave').textContent = wave || '–';
+    $('ekFound').textContent = `${found.size}/6`;
+    $('ekPhase').textContent = mode !== 'play' ? '…' :
+      phase === 'wave' ? `⚔ WAVE ${wave} — ${beasts.length + spawnQueue.length} left` :
+      `☾ CALM — wave ${wave + 1} in ${Math.ceil(phaseT)}s`;
+    const sb = $('ekSummonBtn');
+    if (sb){
+      sb.disabled = summonCd > 0;
+      sb.innerHTML = summonCd > 0 ? `✦<small>${Math.ceil(summonCd)}s</small>` : '✦<small>SUMMON</small>';
+    }
+    if ($('ekUpgrades').classList.contains('open')) renderUpgrades();
+  }
+  function renderChips(){
+    const c = $('ekChips'); c.innerHTML = '';
+    exilesActive.forEach(e => {
+      const d = document.createElement('div');
+      d.className = 'ekChip' + (e.dead ? ' fallen' : '');
+      d.innerHTML = `<span class="nm">${e.def.name}</span> · ${e.def.cls}${e.dead ? ' — FALLEN' : ''}<div class="bar"><i style="width:${Math.max(0, e.hp / e.maxHp * 100)}%"></i></div>`;
+      c.appendChild(d);
+    });
+  }
+
+  /* ---------- per-frame update ---------- */
+  const _v = () => new T.Vector3();
+  function dist2d(a, b){ const dx = a.x - b.x, dz = a.z - b.z; return Math.hypot(dx, dz); }
+  function clampArena(p){ const d = Math.hypot(p.x, p.z); if (d > ARENA){ p.x *= ARENA / d; p.z *= ARENA / d; } }
+  function moveToward(g, tx, tz, speed, dt){
+    const dx = tx - g.position.x, dz = tz - g.position.z, d = Math.hypot(dx, dz);
+    if (d < 0.05) return d;
+    const s = Math.min(d, speed * dt);
+    g.position.x += dx / d * s; g.position.z += dz / d * s;
+    g.rotation.y = Math.atan2(dx, dz);
+    return d;
+  }
+
+  function update(dt){
+    elapsed += dt;
+    // ambient life: camp light breathing, forge flicker, camp rings pulse
+    if (campLight) campLight.intensity = 1.25 + Math.sin(elapsed * 2.2) * 0.15;
+    if (forgeLight && upgrades.forge >= 1) forgeLight.intensity = 0.9 + upgrades.forge * 0.25 + Math.sin(elapsed * 11) * 0.18;
+    campMarkers.forEach((c, i) => {
+      if (!c.found){ const s = 1 + Math.sin(elapsed * 3 + i) * 0.1; c.ring.scale.set(s, s, 1); }
+    });
+
+    if (mode === 'story'){
+      const a = elapsed * 0.07;
+      camera.position.set(Math.cos(a) * 21, 10.5, Math.sin(a) * 21);
+      camera.lookAt(0, 1.2, 0);
+      return;
+    }
+    if (mode !== 'play') { // 'over' — slow orbit of the fallen camp
+      const a = elapsed * 0.05;
+      camera.position.set(Math.cos(a) * 17, 8, Math.sin(a) * 17);
+      camera.lookAt(0, 1, 0);
+      return;
+    }
+
+    /* --- timers --- */
+    if (king.atkCd > 0) king.atkCd -= dt;
+    if (summonCd > 0){ summonCd -= dt; if (summonCd <= 0) updateHud(); }
+    const regen = L.throneRegen(upgrades.throne);
+    if (regen > 0 && king.hp > 0) king.hp = Math.min(L.throneMaxHp(upgrades.throne), king.hp + regen * dt);
+    if (king.swingT > 0){
+      king.swingT -= dt;
+      const k = 1 - Math.max(0, king.swingT) / 0.22;
+      king.pivot.rotation.x = -0.5 - Math.sin(k * Math.PI) * 1.9;
+    } else king.pivot.rotation.x = -0.5;
+
+    /* --- king movement (keys or joystick) --- */
+    let mx = 0, mz = 0;
+    if (keys['arrowup'] || keys['w']) mz -= 1;
+    if (keys['arrowdown'] || keys['s']) mz += 1;
+    if (keys['arrowleft'] || keys['a']) mx -= 1;
+    if (keys['arrowright'] || keys['d']) mx += 1;
+    if (joy.on && (Math.abs(joy.dx) > 0.15 || Math.abs(joy.dy) > 0.15)){ mx = joy.dx; mz = joy.dy; }
+    if (mx || mz){
+      const len = Math.hypot(mx, mz); mx /= len; mz /= len;
+      king.g.position.x += mx * 9 * dt;
+      king.g.position.z += mz * 9 * dt;
+      clampArena(king.g.position);
+      king.face = Math.atan2(mx, mz);
+      king.g.rotation.y = king.face;
+      king.g.position.y = Math.abs(Math.sin(elapsed * 9)) * 0.08;
+    } else king.g.position.y = 0;
+    if (keys[' ']) kingAttack();
+
+    /* --- camps: walk into a ring to find exiles --- */
+    campMarkers.forEach(c => {
+      if (c.found) return;
+      if (dist2d(king.g.position, c.g.position) < 3.1){
+        c.found = true; campsFound.add(c.def.id);
+        c.ring.material.color.set(0xa855f7); c.ring.material.opacity = 0.35;
+        c.def.gives.forEach(id => found.add(id));
+        const names = c.def.gives.map(id => `${L.EXILE_BY_ID[id].name} the ${L.EXILE_BY_ID[id].cls}`).join(' + ');
+        msg(`🏕 Exiles found: ${names}! Press SUMMON ✦`);
+        [392, 523, 784].forEach((f, i) => tone(f, .13, 'square', .11, i * .08));
+        splash('#fbbf24');
+        if (summonCd > SUMMON_CD - 2) summonCd = 0; // first find = free summon ready
+        updateHud();
+      }
+    });
+
+    /* --- phases / spawning --- */
+    if (phase === 'calm'){
+      phaseT -= dt;
+      if (phaseT <= 0) startWave();
+      else if (Math.ceil(phaseT) !== Math.ceil(phaseT + dt)) updateHud();
+    } else {
+      if (spawnQueue.length){
+        spawnT -= dt;
+        if (spawnT <= 0 && beasts.length < MAX_ALIVE){ spawnBeast(spawnQueue.shift()); spawnT = 0.85; }
+      } else if (!beasts.length) endWave();
+    }
+
+    /* --- exiles AI --- */
+    exilesActive.forEach(e => {
+      if (e.dead){ e.deathT += dt; if (e.deathT > 2.5 && e.g.parent) scene.remove(e.g); return; }
+      if (e.atkCd > 0) e.atkCd -= dt;
+      // nearest beast
+      let tgt = null, td = 1e9;
+      beasts.forEach(b => { const d = dist2d(e.g.position, b.g.position); if (d < td){ td = d; tgt = b; } });
+      if (tgt && td < 17){
+        if (td > e.def.range) moveToward(e.g, tgt.g.position.x, tgt.g.position.z, e.def.speed, dt);
+        else {
+          e.g.rotation.y = Math.atan2(tgt.g.position.x - e.g.position.x, tgt.g.position.z - e.g.position.z);
+          if (e.atkCd <= 0){
+            e.atkCd = e.def.atkCd;
+            if (e.def.ranged) spawnShot(e.g.position.clone(), tgt.g.position.clone(), e.def.dmg + dmgBonus(), true, 0xffd27a, 26);
+            else { hurtBeast(tgt, e.def.dmg + dmgBonus()); tone(220, .05, 'square', .06); }
+          }
+        }
+      } else {
+        // formation follow
+        const a = king.face + (e.slot === 0 ? 2.5 : -2.5);
+        const fx = king.g.position.x + Math.sin(a) * 2.6, fz = king.g.position.z + Math.cos(a) * 2.6;
+        if (dist2d(e.g.position, {x: fx, z: fz}) > 0.7) moveToward(e.g, fx, fz, e.def.speed + 1.2, dt);
+        else e.g.rotation.y = king.face;
+      }
+    });
+
+    /* --- beasts AI --- */
+    [...beasts].forEach(b => {
+      if (b.atkCd > 0) b.atkCd -= dt;
+      b.g.position.y = Math.abs(Math.sin(elapsed * 6 + b.bob)) * 0.07;
+      // target: king / exiles (shieldbearer taunts), or a wall in the way
+      let target = null, td = 1e9, isWall = false;
+      const consider = (pos, ent, wall) => {
+        let d = dist2d(b.g.position, pos);
+        if (ent && ent.def && ent.def.taunt) d *= 0.45;
+        if (d < td){ td = d; target = ent || wall; isWall = !!wall; }
+      };
+      consider(king.g.position, {isKing: true, pos: king.g.position});
+      exilesActive.forEach(e => { if (!e.dead) consider(e.g.position, {exile: e, pos: e.g.position}); });
+      wallSegs.forEach(w => { const d = dist2d(b.g.position, w.g.position); if (d < 2.1) consider(w.g.position, null, w); });
+      if (!target) return;
+      const tp = isWall ? target.g.position : target.pos;
+      const range = isWall ? 2.2 : b.def.range;
+      if (td > range){
+        moveToward(b.g, tp.x, tp.z, b.def.speed, dt);
+      } else {
+        b.g.rotation.y = Math.atan2(tp.x - b.g.position.x, tp.z - b.g.position.z);
+        if (b.atkCd <= 0){
+          b.atkCd = b.def.atkCd;
+          if (b.def.ranged && !isWall){
+            spawnShot(b.g.position.clone(), tp.clone(), b.def.dmg, false, 0x7ee787, 15);
+          } else if (isWall) hurtWall(target, b.def.dmg);
+          else if (target.isKing) hurtKing(b.def.dmg);
+          else if (target.exile) hurtExile(target.exile, b.def.dmg);
+        }
+      }
+    });
+    // gentle separation so beasts don't stack into one blob
+    for (let i = 0; i < beasts.length; i++) for (let j = i + 1; j < beasts.length; j++){
+      const a = beasts[i].g.position, c = beasts[j].g.position;
+      const d = dist2d(a, c);
+      if (d > 0.01 && d < 1.4){
+        const push = (1.4 - d) / 2, dx = (a.x - c.x) / d, dz = (a.z - c.z) / d;
+        a.x += dx * push; a.z += dz * push; c.x -= dx * push; c.z -= dz * push;
+      }
+    }
+
+    /* --- turret (watchtower) --- */
+    if (upgrades.tower >= 1){
+      turretCd -= dt;
+      if (turretCd <= 0){
+        let tgt = null, td = 1e9;
+        beasts.forEach(b => { const d = dist2d({x: 4.6, z: -3.2}, b.g.position); if (d < td){ td = d; tgt = b; } });
+        if (tgt && td < 17){
+          turretCd = 0.75;
+          const from = new T.Vector3(4.6, 5.6 * (1 + upgrades.tower * 0.22), -3.2);
+          const to = tgt.g.position.clone(); to.y = 1;
+          tracer(from, to, 0x22d3ee);
+          tone(1560, .05, 'sine', .05);
+          hurtBeast(tgt, L.turretDamage(upgrades.tower));
+        } else turretCd = 0.2;
+      }
+    }
+
+    /* --- projectiles & tracers --- */
+    [...shots].forEach(s => {
+      s.ttl -= dt;
+      s.g.position.addScaledVector(s.vel, dt);
+      let hit = false;
+      if (s.ally){
+        for (const b of beasts){ if (dist2d(s.g.position, b.g.position) < 1.0){ hurtBeast(b, s.dmg); hit = true; break; } }
+      } else {
+        if (dist2d(s.g.position, king.g.position) < 1.0){ hurtKing(s.dmg); hit = true; }
+        else for (const e of exilesActive){ if (!e.dead && dist2d(s.g.position, e.g.position) < 1.0){ hurtExile(e, s.dmg); hit = true; break; } }
+      }
+      if (hit || s.ttl <= 0){ scene.remove(s.g); shots = shots.filter(x => x !== s); }
+    });
+    [...tracers].forEach(t => { t.ttl -= dt; if (t.ttl <= 0){ scene.remove(t.g); tracers = tracers.filter(x => x !== t); } });
+
+    /* --- camera follow --- */
+    const kp = king.g.position;
+    const want = {x: kp.x * 0.82, y: 26, z: kp.z * 0.82 + 15.5};
+    camera.position.x += (want.x - camera.position.x) * Math.min(1, dt * 3.2);
+    camera.position.y += (want.y - camera.position.y) * Math.min(1, dt * 3.2);
+    camera.position.z += (want.z - camera.position.z) * Math.min(1, dt * 3.2);
+    camera.lookAt(kp.x * 0.9, 0, kp.z * 0.9);
+
+    // HUD phase countdown refresh (once per second-ish)
+    if ((elapsed * 2 | 0) !== ((elapsed - dt) * 2 | 0)) updateHud();
+  }
+
+  /* ---------- run control & story ---------- */
+  const STORY = [
+    '👑 Alden was barely crowned — a young king, three moons on the throne — when his own council turned on him.',
+    'They seized him at dawn. No trial. No mercy. Just chains, and a cart rolling west.',
+    'For forty days the cart rolled — past the green lands, past the rivers — into the WASTELAND, where exiles are left to be forgotten.',
+    'But the wasteland is full of the forgotten: exiled blades, archers, brutes… all waiting for someone worth following.',
+    'Find them. Summon them. Feed the forge, raise the walls, survive the beasts — and one day, march back.\n\nBUILD. SUMMON. TAKE IT BACK.'
+  ];
+  function showStory(){
+    storyIdx = 0;
+    mode = 'story';
+    $('ekOver').classList.remove('open');
+    $('ekStoryText').textContent = STORY[0];
+    $('ekStoryNext').textContent = 'NEXT ▸';
+    $('ekStory').classList.add('open');
+  }
+  function endStory(){
+    $('ekStory').classList.remove('open');
+    storySeen = true;
+    if (!started){ started = true; resetRun(); }
+    mode = 'play';
+  }
+  function resetRun(){
+    beasts.forEach(b => scene.remove(b.g)); beasts = [];
+    shots.forEach(s => scene.remove(s.g)); shots = [];
+    tracers.forEach(t => scene.remove(t.g)); tracers = [];
+    exilesActive.forEach(e => scene.remove(e.g)); exilesActive = [];
+    found = new Set(); fallen = new Set(); campsFound = new Set();
+    campMarkers.forEach(c => { c.found = false; c.ring.material.color.set(0xfbbf24); c.ring.material.opacity = 0.9; });
+    upgrades = {tower:0, walls:0, forge:0, throne:0};
+    scrap = 10; kills = 0; wave = 0; wavesSurvived = 0;
+    phase = 'calm'; phaseT = 18; spawnQueue = []; summonCd = 0; turretCd = 0;
+    king.hp = L.throneMaxHp(0); king.atkCd = 0;
+    king.g.position.set(0, 0, 4.5); king.g.rotation.set(0, 0, 0); king.face = 0;
+    applyBuildingVisuals(); buildWalls();
+    $('ekOver').classList.remove('open');
+    $('ekUpgrades').classList.remove('open');
+    renderChips(); updateHud();
+    msg('Find the glowing exile camp 🔆 — then SUMMON your first fighters!');
+  }
+
+  /* ---------- input ---------- */
+  window.addEventListener('keydown', e => {
+    if (!$('panel-exile').classList.contains('open')) return;
+    const k = e.key.toLowerCase();
+    if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k) && mode === 'play') e.preventDefault();
+    keys[k] = true;
+    if (k === ' ' && mode === 'play') kingAttack();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  $('ekAtkBtn').addEventListener('pointerdown', e => { e.preventDefault(); kingAttack(); });
+  $('ekSummonBtn').addEventListener('click', () => doSummon());
+  $('ekBuildBtn').addEventListener('click', () => { renderUpgrades(); $('ekUpgrades').classList.toggle('open'); });
+  $('ekUpClose').addEventListener('click', () => $('ekUpgrades').classList.remove('open'));
+  $('ekStoryNext').addEventListener('click', () => {
+    storyIdx++;
+    if (storyIdx >= STORY.length) endStory();
+    else {
+      $('ekStoryText').textContent = STORY[storyIdx];
+      if (storyIdx === STORY.length - 1) $('ekStoryNext').textContent = '▶ ENTER THE WASTELAND';
+      tone(660, .08, 'square', .1);
+    }
+  });
+  $('ekStorySkip').addEventListener('click', endStory);
+  $('ekStoryBtn').addEventListener('click', () => { if (loadState === 'ready') showStory(); });
+  const newRun = () => { if (loadState !== 'ready') return; $('ekStory').classList.remove('open'); started = true; storySeen = true; resetRun(); mode = 'play'; };
+  $('ekRestartBtn').addEventListener('click', newRun);
+  $('ekAgainBtn').addEventListener('click', newRun);
+  // joystick (pointer events cover touch + mouse)
+  const joyEl = $('ekJoy'), knob = $('ekJoyKnob');
+  function joySet(e){
+    const r = joyEl.getBoundingClientRect();
+    let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const d = Math.hypot(dx, dy); if (d > 1){ dx /= d; dy /= d; }
+    joy.dx = dx; joy.dy = dy; joy.on = true;
+    knob.style.transform = `translate(calc(-50% + ${dx * 28}px), calc(-50% + ${dy * 28}px))`;
+  }
+  joyEl.addEventListener('pointerdown', e => { joy.id = e.pointerId; joyEl.setPointerCapture(e.pointerId); joySet(e); e.preventDefault(); });
+  joyEl.addEventListener('pointermove', e => { if (e.pointerId === joy.id) joySet(e); });
+  const joyEnd = e => { if (e.pointerId === joy.id){ joy.id = null; joy.on = false; joy.dx = joy.dy = 0; knob.style.transform = 'translate(-50%,-50%)'; } };
+  joyEl.addEventListener('pointerup', joyEnd);
+  joyEl.addEventListener('pointercancel', joyEnd);
+  stage.addEventListener('touchmove', e => { if (mode === 'play') e.preventDefault(); }, {passive:false});
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) stage.classList.add('touch');
+
+  /* ---------- three.js loading / init ---------- */
+  function loadThree(){
+    if (window.THREE) { onThreeReady(); return; }
+    loadState = 'loading';
+    const urls = [
+      'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js',
+      'https://unpkg.com/three@0.160.0/build/three.min.js'
+    ];
+    let i = 0;
+    const attempt = () => {
+      if (i >= urls.length){ loadState = 'failed'; showFallback(); return; }
+      const s = document.createElement('script');
+      s.src = urls[i++];
+      s.onload = () => { if (window.THREE) onThreeReady(); else attempt(); };
+      s.onerror = attempt;
+      document.head.appendChild(s);
+    };
+    attempt();
+  }
+  function showFallback(){
+    wrap.style.display = 'none';
+    $('ekFallback').style.display = 'block';
+    $('ekHud').style.display = 'none';
+    $('ekTouch').style.display = 'none';
+  }
+  function onThreeReady(){
+    T = window.THREE;
+    try {
+      renderer = new T.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+    } catch(e){ loadState = 'failed'; showFallback(); return; }
+    loadState = 'ready';
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    wrap.appendChild(renderer.domElement);
+    buildWorld();
+    king = buildKing();
+    applyBuildingVisuals();
+    fitRenderer();
+    camera.position.set(21, 10.5, 0); camera.lookAt(0, 1.2, 0);
+    updateHud();
+    showStory();
+    startLoop();
+  }
+  function fitRenderer(){
+    if (!renderer) return;
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', fitRenderer);
+
+  /* ---------- render loop with visibility pause ---------- */
+  function visible(){
+    return $('panel-exile').classList.contains('open') &&
+           $('view-games').classList.contains('open') && !document.hidden;
+  }
+  function loop(now){
+    if (!visible()){ raf = null; return; }
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+    lastT = now;
+    if (wrap.clientWidth && renderer.domElement.width !== Math.round(wrap.clientWidth * Math.min(window.devicePixelRatio || 1, 2))) fitRenderer();
+    update(dt);
+    renderer.render(scene, camera);
+  }
+  function startLoop(){
+    if (raf === null && loadState === 'ready'){ lastT = performance.now(); raf = requestAnimationFrame(loop); }
+  }
+  const visObs = new MutationObserver(() => { if (visible()) startLoop(); });
+  visObs.observe($('panel-exile'), {attributes:true, attributeFilter:['class']});
+  visObs.observe($('view-games'), {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', () => { if (visible()) startLoop(); });
+
+  /* ---------- public API ---------- */
+  return {
+    onOpen(){
+      if (loadState === 'idle') loadThree();
+      else if (loadState === 'ready'){ fitRenderer(); startLoop(); }
+    },
+    onClose(){ /* loop self-pauses via visible() check */ }
+  };
+})();
+
+/* Hook panel switching so Exiled King starts/pauses with its panel. All other
+   panels behave exactly as before. */
+const _dhOpenPanel = openPanel;
+openPanel = function(id){
+  _dhOpenPanel(id);
+  if (id === 'panel-exile') EKGame.onOpen();
+  else EKGame.onClose();
+};
+</script>
+
+<script type="text/javascript" src="https://s.skimresources.com/js/313850X1802610.skimlinks.js"></script>
 </body>
 </html>
 
