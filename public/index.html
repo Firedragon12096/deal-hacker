@@ -82,6 +82,21 @@ main{max-width:760px;margin:0 auto;padding:4px 14px 30px;}
 .upRow .badge{margin-left:auto;}
 .card a.dealLink{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:8px;border:1px solid var(--green);color:var(--green);font-weight:900;font-size:12px;letter-spacing:1px;text-decoration:none;}
 .card a.dealLink:active{transform:scale(.97);background:rgba(74,222,128,.12);}
+/* ---------- MEGA DEALS + SPOTLIGHT ---------- */
+.badge.mega{color:#05020c;background:linear-gradient(90deg,var(--gold),#f97316,var(--red));border-color:var(--gold);font-size:11px;box-shadow:0 0 12px rgba(251,191,36,.6);}
+.card.mega{border:2px solid var(--gold);animation:cardIn .35s ease both, megaPulse 1.6s ease-in-out .35s infinite;}
+@keyframes megaPulse{0%,100%{box-shadow:0 0 12px rgba(251,191,36,.25),0 0 4px rgba(248,113,113,.2);}50%{box-shadow:0 0 30px rgba(251,191,36,.6),0 0 14px rgba(248,113,113,.45);}}
+#spotlight{display:none;margin-top:12px;border:2px solid var(--gold);border-radius:14px;padding:16px;background:radial-gradient(120% 170% at 50% 0%,#3a1503,#170826 70%);animation:megaPulse 1.6s ease-in-out infinite;position:relative;overflow:hidden;}
+#spotlight .spotTag{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--gold);text-shadow:0 0 12px rgba(251,191,36,.7);}
+#spotlight h3{margin:8px 0 4px;font-size:19px;line-height:1.3;overflow-wrap:anywhere;}
+#spotlight .priceRow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0;}
+#spotlight .price{font-size:40px;font-weight:900;color:var(--gold);text-shadow:0 0 14px rgba(251,191,36,.5);}
+#spotlight .was{color:var(--muted);text-decoration:line-through;font-size:15px;}
+#spotlight .offBig{font-size:20px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--gold),#f97316,var(--red));padding:4px 12px;border-radius:999px;}
+#spotlight .forLine{color:#d8b4fe;font-size:13px;line-height:1.5;}
+#spotlight .forLine b{color:var(--purple);letter-spacing:1px;}
+#spotlight .storeLine{color:var(--muted);font-size:12px;margin-top:6px;}
+#spotlight a.dealLink{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:8px;border:1px solid var(--gold);color:var(--gold);font-weight:900;font-size:13px;letter-spacing:1px;text-decoration:none;}
 #installHelp{display:none;max-width:760px;margin:8px auto 0;padding:12px 14px;border:1px dashed var(--purple);border-radius:12px;background:var(--panel);font-size:12px;line-height:1.7;color:var(--muted);text-align:left;}
 #installHelp.open{display:block;}
 #installHelp b{color:#fff;}
@@ -172,6 +187,7 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
 <main>
   <!-- DEALS -->
   <section id="view-deals" class="view open">
+    <div id="spotlight"></div>
     <div id="priceBar"></div>
     <div id="dealArea"></div>
     <div id="upcoming">
@@ -324,7 +340,14 @@ const DEALS = [
  {t:'Domino\'s — 50% off menu-price pizzas (online order)', p:null, was:null, store:'Domino\'s', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering pizza online at half price', type:'ONLINE', note:'Percent-off deal — shows under ALL PRICES only.'},
  {t:'Raising Cane\'s box combo', p:10.49, was:null, store:'Raising Cane\'s (Omaha)', cats:['food'], sub:'FOOD · GO HERE — OMAHA', for:'a chicken-finger meal in person in Omaha', type:'IN-PERSON · OMAHA, NE', url:'https://www.raisingcanes.com/menu'},
  {t:'DoorDash — $0 delivery fee promo (DashPass)', p:null, was:null, store:'DoorDash', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'ordering food delivery without the delivery fee', type:'ONLINE', note:'Promo deal — shows under ALL PRICES only.'},
- {t:'Keurig K-Express coffee maker', p:35, was:79.99, store:'Walmart', cats:['home','feed'], sub:'HOME', for:'fast single-cup coffee at home', type:'ONLINE'}
+ {t:'Keurig K-Express coffee maker', p:35, was:79.99, store:'Walmart', cats:['home','feed'], sub:'HOME', for:'fast single-cup coffee at home', type:'ONLINE'},
+ /* ---- New verified deals (researched + live-checked 2026-11-27) ---- */
+ {t:'Ray-Ban Emma sunglasses (RB4167) — women\'s cat-eye', p:78.11, was:152, store:'Macy\'s', cats:['feed','accessories','girls','threads'], sub:'ACCESSORIES', for:'genuine Ray-Ban shades — cat-eye frames for sunny days and road trips', type:'ONLINE', side:'girls', url:'https://www.macys.com/shop/product/ray-ban-womens-emma-sunglasses-rb4167?ID=616260&tdp=cm_app~zMCOM-NAVAPP~xcm_zone~zPDP_ZONE_J~xcm_choiceId~zcidM01MBN-03c00dbe-e0bc-41fb-a920-9822ea4b9536%40H7%40customers%2Balso%2Bshopped%2428295%2424497592~xcm_pos~zPos8~xcm_srcCatID~z118&swatchColor=Light Brown'},
+ {t:'Sophie Miller 14k gold-over-silver heart link necklace', p:66, was:275, store:'Kohl\'s', cats:['feed','girls','accessories','threads'], sub:'ACCESSORIES', for:'a sparkly cubic-zirconia heart necklace — gift-ready fine jewelry', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $82.50 sale price before the coupon.', url:'https://www.kohls.com/product/prd-1446348/sophie-miller-14k-gold-over-silver-cubic-zirconia-heart-link-necklace.jsp?skuid=94194024'},
+ {t:'Stella Grace sterling silver pearl & diamond accent pendant', p:84, was:350, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a freshwater pearl pendant necklace in sterling silver — classy gift pick', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $105 sale price before the coupon.', url:'https://www.kohls.com/product/prd-575587/sterling-silver-freshwater-cultured-pearl-diamond-accent-pendant.jsp?skuid=90695044'},
+ {t:'Gemminded sterling silver black onyx pendant necklace', p:72, was:300, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a black onyx cushion-cut pendant — matches the Deal Hacker black/purple vibe', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $90 sale price before the coupon.', url:'https://www.kohls.com/product/prd-5283940/gemminded-sterling-silver-black-onyx-cushion-cut-pendant-necklace.jsp?skuid=78296654'},
+ {t:'BISSELL Little Green Mini cordless carpet cleaner', p:69.99, was:129, store:'Kohl\'s', cats:['feed','home'], sub:'HOME', for:'a cordless mini carpet/upholstery cleaner for spills, pets and car seats', type:'ONLINE', url:'https://www.kohls.com/product/prd-8626768/bissell-little-green-mini-cordless-portable-carpet-cleaner.jsp'},
+ {t:'Lenovo ThinkCentre M90a Gen 6 — 24" all-in-one PC', p:1679, was:4029, store:'Lenovo', cats:['tech','home'], sub:'TECH', for:'a 24-inch all-in-one desktop PC (Core Ultra) for work, school or a home office', type:'ONLINE', note:'Doorbuster price at Lenovo — their listed Est. Value for this config is $4,029.', url:'https://www.lenovo.com/us/en/p/desktops/thinkcentre/m-series-aio/lenovo-thinkcentre-m90a-gen-6-24-inch-intel/13at001kus'}
 ];
 const INTEL = [
  {t:'Cyber Monday — Amazon double drop', when:'Drops at midnight & 8 a.m. PT, Mon Nov 30', tag:'MON NOV 30', for:'general deals'},
@@ -376,10 +399,33 @@ const priceBar = document.getElementById('priceBar');
 });
 function passesPrice(d){ return d.p === null ? priceCap === Infinity : d.p <= priceCap; }
 function money(n){ return n === null ? 'SEE STORE' : '$' + (Number.isInteger(n) ? n : n.toFixed(2)); }
+/* ---- MEGA DEAL logic (data-driven) ---- */
+const MEGA_MIN = 70; // % off at/above which a deal gets the MEGA treatment
+function offPct(d){ return (d.p !== null && d.was) ? Math.round((1 - d.p/d.was) * 100) : null; }
+function isMega(d){ const o = offPct(d); return o !== null && o >= MEGA_MIN; }
+function biggestSteal(){
+  let best = null, bestOff = -1;
+  DEALS.forEach(d => { const o = offPct(d); if (o !== null && o > bestOff){ bestOff = o; best = d; } });
+  return best ? {deal:best, off:bestOff} : null;
+}
+function renderSpotlight(){
+  const el = document.getElementById('spotlight');
+  const s = biggestSteal();
+  if (!s){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  const d = s.deal;
+  el.innerHTML = `<div class="spotTag">🚨 BIGGEST STEAL ON THE BOARD${s.off >= MEGA_MIN ? ' — 🔥 MEGA DEAL' : ''}</div>
+    <h3>${d.t}</h3>
+    <div class="priceRow"><span class="price">${money(d.p)}</span><span class="was">$${d.was}</span><span class="offBig">-${s.off}% OFF</span></div>
+    <div class="forLine"><b>FOR:</b> ${d.for}</div>
+    <div class="storeLine">▸ at ${d.store} · ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</div>
+    ${d.url ? `<a class="dealLink" href="${d.url}" target="_blank" rel="noopener">VIEW DEAL →</a>` : ''}`;
+  el.style.display = activeTab === 'feed' ? 'block' : 'none';
+}
 function dealCard(d){
-  const off = (d.p !== null && d.was) ? Math.round((1 - d.p/d.was) * 100) : null;
-  return `<article class="card">
-    <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${off ? `<span class="badge off">-${off}%</span>` : ''}</div>
+  const off = offPct(d);
+  const mega = isMega(d);
+  return `<article class="card${mega ? ' mega' : ''}">
+    <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${off ? `<span class="badge off">-${off}%</span>` : ''}${mega ? `<span class="badge mega">🔥 MEGA DEAL — ${off}% OFF</span>` : ''}</div>
     <h3>${d.t}</h3>
     <div class="priceRow"><span class="price">${money(d.p)}</span>${d.was ? `<span class="was">$${d.was}</span>` : ''}${off ? `<span style="color:var(--green);font-size:12px">save $${(d.was - d.p).toFixed(2).replace(/\.00$/,'')}</span>` : ''}</div>
     <div class="forLine"><b>FOR:</b> ${d.for}</div>
@@ -389,6 +435,7 @@ function dealCard(d){
   </article>`;
 }
 function renderDeals(){
+  renderSpotlight();
   const area = document.getElementById('dealArea');
   if (activeTab === 'intel'){
     area.innerHTML = `<div class="sectionHead">~/incoming_transmissions</div>
