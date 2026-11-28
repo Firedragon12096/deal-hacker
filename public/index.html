@@ -60,6 +60,8 @@ main{max-width:760px;margin:0 auto;padding:4px 14px 30px;}
 .badge.inperson{color:var(--gold);border-color:var(--gold);}
 .badge.off{color:var(--red);border-color:var(--red);}
 .card h3{margin:0 0 6px;font-size:16px;line-height:1.35;overflow-wrap:anywhere;}
+.card img.dealImg{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--purple);margin-bottom:10px;background:#0a0518;display:block;}
+#spotlight img.dealImg{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--gold);margin:8px 0;background:#0a0518;display:block;}
 .card .priceRow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0;}
 .card .price{font-size:30px;font-weight:900;color:var(--green);text-shadow:0 0 10px rgba(74,222,128,.4);}
 .card .was{color:var(--muted);text-decoration:line-through;font-size:13px;}
@@ -350,7 +352,20 @@ const DEALS = [
  {t:'Stella Grace sterling silver pearl & diamond accent pendant', p:84, was:350, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a freshwater pearl pendant necklace in sterling silver — classy gift pick', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $105 sale price before the coupon.', url:'https://www.kohls.com/product/prd-575587/sterling-silver-freshwater-cultured-pearl-diamond-accent-pendant.jsp?skuid=90695044'},
  {t:'Gemminded sterling silver black onyx pendant necklace', p:72, was:300, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a black onyx cushion-cut pendant — matches the Deal Hacker black/purple vibe', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s extra 20% off fine-jewelry coupon applied — $90 sale price before the coupon.', url:'https://www.kohls.com/product/prd-5283940/gemminded-sterling-silver-black-onyx-cushion-cut-pendant-necklace.jsp?skuid=78296654'},
  {t:'BISSELL Little Green Mini cordless carpet cleaner', p:69.99, was:129, store:'Kohl\'s', cats:['feed','home'], sub:'HOME', for:'a cordless mini carpet/upholstery cleaner for spills, pets and car seats', type:'ONLINE', url:'https://www.kohls.com/product/prd-8626768/bissell-little-green-mini-cordless-portable-carpet-cleaner.jsp'},
- {t:'Lenovo ThinkCentre M90a Gen 6 — 24" all-in-one PC', p:1679, was:4029, store:'Lenovo', cats:['tech','home'], sub:'TECH', for:'a 24-inch all-in-one desktop PC (Core Ultra) for work, school or a home office', type:'ONLINE', note:'Doorbuster price at Lenovo — their listed Est. Value for this config is $4,029.', url:'https://www.lenovo.com/us/en/p/desktops/thinkcentre/m-series-aio/lenovo-thinkcentre-m90a-gen-6-24-inch-intel/13at001kus'}
+ {t:'Lenovo ThinkCentre M90a Gen 6 — 24" all-in-one PC', p:1679, was:4029, store:'Lenovo', cats:['tech','home'], sub:'TECH', for:'a 24-inch all-in-one desktop PC (Core Ultra) for work, school or a home office', type:'ONLINE', note:'Doorbuster price at Lenovo — their listed Est. Value for this config is $4,029.', url:'https://www.lenovo.com/us/en/p/desktops/thinkcentre/m-series-aio/lenovo-thinkcentre-m90a-gen-6-24-inch-intel/13at001kus'},
+ /* ---- Bulk-up batch (researched + live-checked 2026-11-28) ---- */
+ {t:'Turtle Beach Stealth 600 wireless headset (Xbox, Black)', p:94.99, was:109.99, store:'Best Buy', cats:['gaming','tech'], sub:'HEADSET / AUDIO · IN TECH', for:'a wireless Xbox headset with memory-foam ear cushions — easy on the top of your head, no cable to fight', type:'ONLINE', url:'https://www.bestbuy.com/product/turtle-beach-stealth-600-wireless-over-ear-multiplatform-gaming-headset-for-xbox-series-xs-xbox-one-ps5-ps4-pc-mobile-black/JXK5HF4LQV'},
+ {t:'Sony WH-1000XM5 wireless noise-cancelling headphones (Black)', p:169.99, was:398, store:'Best Buy', cats:['feed','tech'], sub:'HEADSET / AUDIO · IN TECH', for:'top-tier noise-cancelling headphones for music, travel and shutting the world out', type:'ONLINE', url:'https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG'},
+ {t:'Meta Quest 3S 128GB VR headset (White)', p:297.49, was:349.99, store:'Best Buy', cats:['gaming','tech'], sub:'GAMING', for:'a standalone VR headset — no console or PC needed — bundled with GOLF+ and 1,800 in-game credits', type:'ONLINE', url:'https://www.bestbuy.com/product/meta-quest-3s-128gb--virtual-reality-vr-headset-includes-golf--tpc-sawgrass-course-and-1800-in-game-credits-white/J3LHRV8HL7/sku/6622623'},
+ {t:'Xbox Game Pass Ultimate — 3 Month Membership [Digital]', p:68.99, was:null, store:'Best Buy', cats:['gaming'], sub:'GAMING', for:'3 months of Game Pass Ultimate — hundreds of games plus EA Play, delivered as a digital code (Series S friendly, no disc)', type:'ONLINE', url:'https://www.bestbuy.com/product/microsoft-xbox-game-pass-ultimate-3-month-membership-digital/JJGXP37GP4/sku/6667358'},
+ {t:'Ninja AF101 4-qt Air Fryer', p:79.99, was:119.99, store:'Best Buy', cats:['home'], sub:'HOME', for:'a 4-quart air fryer for crispy fries, wings and leftovers with way less oil', type:'ONLINE', url:'https://www.bestbuy.com/product/ninja-air-fryer-black-gray/JXJVXGK9G5/sku/6269234'},
+ {t:'KitchenAid 5.5-Quart Bowl-Lift Stand Mixer (Empire Red)', p:299.99, was:499.99, store:'Best Buy', cats:['home'], sub:'HOME', for:'a heavy-duty stand mixer for baking, bread dough and big batches', type:'ONLINE', note:'Sold & shipped by KitchenAid via Best Buy Marketplace.', url:'https://www.bestbuy.com/product/kitchenaid-5-5-quart-bowl-lift-stand-mixer-empire-red/J3KHVGJX9H/sku/12718631'},
+ {t:'Levi\'s 513 Slim Straight Stretch Jeans — men\'s', p:38.97, was:64.95, store:'Kohl\'s', cats:['guys','threads'], sub:'FOR HIM', for:'men\'s slim-straight jeans with a bit of stretch for everyday wear', type:'ONLINE', side:'guys', url:'https://www.kohls.com/product/prd-2143062/levis-513-slim-straight-stretch-jeans-men.jsp?skuid=69176360'},
+ {t:'Under Armour Armour Fleece Twist Emboss Hoodie — men\'s', p:39, was:65, store:'Kohl\'s', cats:['guys','threads'], sub:'FOR HIM', for:'a warm men\'s fleece hoodie for cold Omaha days', type:'ONLINE', side:'guys', url:'https://www.kohls.com/product/prd-8014711/mens-under-armour-armour-fleece-twist-emboss-hoodie.jsp?skuId=79742771&topSkuId=79742421'},
+ {t:'Ray-Ban New Wayfarer sunglasses (RB2132)', p:125, was:178, store:'Macy\'s', cats:['accessories','threads'], sub:'ACCESSORIES', for:'genuine Ray-Ban Wayfarer shades — the classic frames, for driving and sunny days', type:'ONLINE', side:'both', img:'https://slimages.macysassets.com/is/image/MCY/products/4/optimized/24073534_fpx.tif?wid=600&fmt=jpeg', url:'https://www.macys.com/shop/product/ray-ban-unisex-new-wayfarer-sunglasses-rb2132?ID=616188&CategoryID=58128&swatchColor=Blue%2FGrey'},
+ {t:'Sonoma Goods For Life Eisleyy women\'s ankle boots', p:15.99, was:59.99, store:'Kohl\'s', cats:['girls','threads'], sub:'FOR HER', for:'women\'s ankle boots that dress up or down — comfy enough for all day on your feet', type:'ONLINE', side:'girls', note:'Price is with Kohl\'s standard extra 20% off coupon applied — $19.99 sale price before the coupon.', url:'https://www.kohls.com/product/prd-6931202/sonoma-goods-for-life-eisleyy-womens-ankle-boots.jsp'},
+ {t:'MultiSac Zippy crossbody bag — women\'s', p:22, was:55, store:'Kohl\'s', cats:['girls','accessories','threads'], sub:'ACCESSORIES', for:'a compact crossbody bag with tons of pockets and card slots to keep everything organized', type:'ONLINE', side:'girls', note:'Kohl\'s online offer price at check time — Black Friday prices move fast; the store\'s checkout price is final.', url:'https://www.kohls.com/product/prd-3732403/womens-multisac-zippy-crossbody-bag.jsp?skuid=31082847'},
+ {t:'Omaha Steaks Butcher\'s Favorites package (28 items)', p:140, was:null, store:'Omaha Steaks', cats:['food'], sub:'FOOD · ORDER ONLINE', for:'a 28-item freezer pack — sirloin filets, chicken breasts, pork chops, burgers, ground beef, kielbasa and caramel apple tartlets, shipped to your door', type:'ONLINE', url:'https://www.omahasteaks.com/product/82760'}
 ];
 const INTEL = [
  {t:'Cyber Monday — Amazon double drop', when:'Drops at midnight & 8 a.m. PT, Mon Nov 30', tag:'MON NOV 30', for:'general deals'},
@@ -411,12 +426,15 @@ function biggestSteal(){
   DEALS.forEach(d => { const o = offPct(d); if (o !== null && o > bestOff){ bestOff = o; best = d; } });
   return best ? {deal:best, off:bestOff} : null;
 }
+function imgFallback(el){ if(!el.dataset.fb){ el.dataset.fb='1'; el.src='/art-fallback.jpg'; } else { el.style.display='none'; } }
+function dealImgTag(d){ return `<img class="dealImg" src="${d.img || '/art-fallback.jpg'}" alt="" loading="lazy" onerror="imgFallback(this)">`; }
 function renderSpotlight(){
   const el = document.getElementById('spotlight');
   const s = biggestSteal();
   if (!s){ el.style.display = 'none'; el.innerHTML = ''; return; }
   const d = s.deal;
   el.innerHTML = `<div class="spotTag">🚨 BIGGEST STEAL ON THE BOARD${s.off >= MEGA_MIN ? ' — 🔥 MEGA DEAL' : ''}</div>
+    ${dealImgTag(d)}
     <h3>${d.t}</h3>
     <div class="priceRow"><span class="price">${money(d.p)}</span><span class="was">$${d.was}</span><span class="offBig">-${s.off}% OFF</span></div>
     <div class="forLine"><b>FOR:</b> ${d.for}</div>
@@ -428,6 +446,7 @@ function dealCard(d){
   const off = offPct(d);
   const mega = isMega(d);
   return `<article class="card${mega ? ' mega' : ''}">
+    ${dealImgTag(d)}
     <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${off ? `<span class="badge off">-${off}%</span>` : ''}${mega ? `<span class="badge mega">🔥 MEGA DEAL — ${off}% OFF</span>` : ''}</div>
     <h3>${d.t}</h3>
     <div class="priceRow"><span class="price">${money(d.p)}</span>${d.was ? `<span class="was">$${d.was}</span>` : ''}${off ? `<span style="color:var(--green);font-size:12px">save $${(d.was - d.p).toFixed(2).replace(/\.00$/,'')}</span>` : ''}</div>
@@ -443,7 +462,7 @@ function renderDeals(){
   if (activeTab === 'intel'){
     area.innerHTML = `<div class="sectionHead">~/incoming_transmissions</div>
       <div class="sectionSub">Deals that have not started yet, with the date each one starts. Not live yet — Intel isn't price-filtered.</div>
-      <div class="grid">${INTEL.map(i => `<article class="card"><div class="badges"><span class="badge online">● UPCOMING</span><span class="badge inperson">${i.tag}</span></div><h3>${i.t}</h3><div class="forLine"><b>FOR:</b> ${i.for}</div><div class="storeLine">◷ ${i.when}</div></article>`).join('')}</div>`;
+      <div class="grid">${INTEL.map(i => `<article class="card"><img class="dealImg" src="/art-fallback.jpg" alt="" loading="lazy" onerror="imgFallback(this)"><div class="badges"><span class="badge online">● UPCOMING</span><span class="badge inperson">${i.tag}</span></div><h3>${i.t}</h3><div class="forLine"><b>FOR:</b> ${i.for}</div><div class="storeLine">◷ ${i.when}</div></article>`).join('')}</div>`;
     renderUpcoming(); return;
   }
   if (activeTab === 'threads'){
