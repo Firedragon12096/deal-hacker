@@ -12,7 +12,8 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = path.join(__dirname, 'data');
 const SCORES_FILE = path.join(DATA_DIR, 'scores.json');
 const MAX_ENTRIES_PER_MODE = 100; // stored cap; API returns top 10
-const MODES = ['memory', 'rhythm'];
+const MODES = ['memory', 'rhythm', 'exile'];
+const MODE_ERROR = 'mode must be memory, rhythm or exile';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -20,6 +21,8 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json; charset=utf-8'
@@ -29,8 +32,10 @@ function loadScores() {
   try {
     const raw = fs.readFileSync(SCORES_FILE, 'utf8');
     const data = JSON.parse(raw);
-    return { memory: Array.isArray(data.memory) ? data.memory : [], rhythm: Array.isArray(data.rhythm) ? data.rhythm : [] };
-  } catch { return { memory: [], rhythm: [] }; }
+    const out = {};
+    for (const m of MODES) out[m] = Array.isArray(data[m]) ? data[m] : [];
+    return out;
+  } catch { const out = {}; for (const m of MODES) out[m] = []; return out; }
 }
 
 function saveScores(scores) {
@@ -112,7 +117,7 @@ function checkAdmin(req, res) {
 function handleApi(req, res, parsed) {
   if (parsed.pathname === '/api/scores' && req.method === 'GET') {
     const mode = parsed.query.mode;
-    if (!MODES.includes(mode)) return sendJson(res, 400, { error: 'mode must be memory or rhythm' });
+    if (!MODES.includes(mode)) return sendJson(res, 400, { error: MODE_ERROR });
     return sendJson(res, 200, { mode, scores: top10(loadScores()[mode]) });
   }
   if (parsed.pathname === '/api/scores' && req.method === 'POST') {
@@ -127,7 +132,7 @@ function handleApi(req, res, parsed) {
       const detail = typeof data.detail === 'string' ? data.detail.slice(0, 60) : '';
       if (!/^[A-Z0-9]{1,4}$/.test(initials)) return sendJson(res, 400, { error: 'initials must be 1-4 letters/numbers' });
       if (isBlockedInitials(initials)) return sendJson(res, 400, { error: 'those initials are not allowed — keep it clean and pick different initials' });
-      if (!MODES.includes(mode)) return sendJson(res, 400, { error: 'mode must be memory or rhythm' });
+      if (!MODES.includes(mode)) return sendJson(res, 400, { error: MODE_ERROR });
       if (!Number.isFinite(score) || score < 0) return sendJson(res, 400, { error: 'score must be a non-negative number' });
       const scores = loadScores();
       const entry = { initials, score, detail, ts: Date.now() };
@@ -148,7 +153,7 @@ function handleApi(req, res, parsed) {
     const mode = parsed.query.mode;
     const initials = String(parsed.query.initials || '').toUpperCase().trim();
     const score = Number(parsed.query.score);
-    if (!MODES.includes(mode)) return sendJson(res, 400, { error: 'mode must be memory or rhythm' });
+    if (!MODES.includes(mode)) return sendJson(res, 400, { error: MODE_ERROR });
     if (!/^[A-Z0-9]{1,4}$/.test(initials)) return sendJson(res, 400, { error: 'initials query param must be 1-4 letters/numbers' });
     if (parsed.query.score === undefined || !Number.isFinite(score) || score < 0) return sendJson(res, 400, { error: 'score query param must be a non-negative number' });
     const scores = loadScores();
@@ -163,7 +168,7 @@ function handleApi(req, res, parsed) {
   if (parsed.pathname === '/api/scores' && req.method === 'DELETE') {
     if (!checkAdmin(req, res)) return;
     const mode = parsed.query.mode;
-    if (!MODES.includes(mode)) return sendJson(res, 400, { error: 'mode must be memory or rhythm' });
+    if (!MODES.includes(mode)) return sendJson(res, 400, { error: MODE_ERROR });
     const scores = loadScores();
     const removed = scores[mode].length;
     scores[mode] = [];
