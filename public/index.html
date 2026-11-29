@@ -89,6 +89,11 @@ main{max-width:760px;margin:0 auto;padding:4px 14px 30px;}
 .card.mega{border:2px solid var(--gold);animation:cardIn .35s ease both, megaPulse 1.6s ease-in-out .35s infinite;}
 @keyframes megaPulse{0%,100%{box-shadow:0 0 12px rgba(251,191,36,.25),0 0 4px rgba(248,113,113,.2);}50%{box-shadow:0 0 30px rgba(251,191,36,.6),0 0 14px rgba(248,113,113,.45);}}
 #spotlight{display:none;margin-top:12px;border:2px solid var(--gold);border-radius:14px;padding:16px;background:radial-gradient(120% 170% at 50% 0%,#3a1503,#170826 70%);animation:megaPulse 1.6s ease-in-out infinite;position:relative;overflow:hidden;}
+.card.golden{border:2px solid #ffd700;background:linear-gradient(180deg,rgba(255,215,0,.13),rgba(255,215,0,.03) 55%),var(--panel);animation:cardIn .35s ease both, goldPulse 1.4s ease-in-out .35s infinite;}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 16px rgba(255,215,0,.45),0 0 6px rgba(255,180,0,.5);}50%{box-shadow:0 0 38px rgba(255,215,0,.85),0 0 18px rgba(255,180,0,.7);}}
+.card.golden .price{color:#ffd700;text-shadow:0 0 14px rgba(255,215,0,.55);}
+.badge.golden{color:#1a1000;background:linear-gradient(90deg,#fff3b0,#ffd700,#ffb700);border-color:#fff3b0;font-size:11px;box-shadow:0 0 14px rgba(255,215,0,.75);}
+#spotlight.golden{border-color:#ffd700;background:radial-gradient(120% 170% at 50% 0%,#4a3200,#170826 72%);animation:goldPulse 1.4s ease-in-out infinite;}
 #spotlight .spotTag{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--gold);text-shadow:0 0 12px rgba(251,191,36,.7);}
 #spotlight h3{margin:8px 0 4px;font-size:19px;line-height:1.3;overflow-wrap:anywhere;}
 #spotlight .priceRow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0;}
@@ -645,8 +650,10 @@ document.getElementById('locShowOther').onchange = e => { showOtherCities = e.ta
 renderLocBar();
 /* ---- MEGA DEAL logic (data-driven) ---- */
 const MEGA_MIN = 70; // % off at/above which a deal gets the MEGA treatment
+const GOLD_MIN = 85; // % off at/above which a deal goes GOLDEN (near-90% steals)
 function offPct(d){ return (d.p !== null && d.was) ? Math.round((1 - d.p/d.was) * 100) : null; }
 function isMega(d){ const o = offPct(d); return o !== null && o >= MEGA_MIN; }
+function isGold(d){ const o = offPct(d); return o !== null && o >= GOLD_MIN; }
 function biggestSteal(){
   let best = null, bestOff = -1;
   DEALS.forEach(d => { const o = offPct(d); if (o !== null && o > bestOff){ bestOff = o; best = d; } });
@@ -659,21 +666,23 @@ function renderSpotlight(){
   const s = biggestSteal();
   if (!s){ el.style.display = 'none'; el.innerHTML = ''; return; }
   const d = s.deal;
-  el.innerHTML = `<div class="spotTag">🚨 BIGGEST STEAL ON THE BOARD${s.off >= MEGA_MIN ? ' — 🔥 MEGA DEAL' : ''}</div>
+  el.innerHTML = `<div class="spotTag">${s.off >= GOLD_MIN ? `👑 GOLDEN STEAL — ${s.off}% OFF` : `🚨 BIGGEST STEAL ON THE BOARD${s.off >= MEGA_MIN ? ' — 🔥 MEGA DEAL' : ''}`}</div>
     ${dealImgTag(d)}
     <h3>${d.t}</h3>
     <div class="priceRow"><span class="price">${money(d.p)}</span><span class="was">$${d.was}</span><span class="offBig">-${s.off}% OFF</span></div>
     <div class="forLine"><b>FOR:</b> ${d.for}</div>
     <div class="storeLine">▸ at ${d.store} · ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</div>
     ${d.url ? `<a class="dealLink" href="${d.url}" target="_blank" rel="noopener">VIEW DEAL →</a>` : ''}`;
+  el.classList.toggle('golden', s.off >= GOLD_MIN);
   el.style.display = activeTab === 'feed' ? 'block' : 'none';
 }
 function dealCard(d){
   const off = offPct(d);
   const mega = isMega(d);
-  return `<article class="card${mega ? ' mega' : ''}">
+  const gold = isGold(d);
+  return `<article class="card${gold ? ' golden' : (mega ? ' mega' : '')}">
     ${dealImgTag(d)}
-    <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${isInPerson(d) && userLoc && locMatch(d) > 0 ? `<span class="badge nearyou">📍 NEAR YOU</span>` : ''}${off ? `<span class="badge off">-${off}%</span>` : ''}${mega ? `<span class="badge mega">🔥 MEGA DEAL — ${off}% OFF</span>` : ''}</div>
+    <div class="badges"><span class="badge ${d.type.startsWith('ONLINE') ? 'online' : 'inperson'}">● ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</span>${isInPerson(d) && userLoc && locMatch(d) > 0 ? `<span class="badge nearyou">📍 NEAR YOU</span>` : ''}${off ? `<span class="badge off">-${off}%</span>` : ''}${gold ? `<span class="badge golden">👑 GOLDEN DEAL — ${off}% OFF</span>` : (mega ? `<span class="badge mega">🔥 MEGA DEAL — ${off}% OFF</span>` : '')}</div>
     <h3>${d.t}</h3>
     <div class="priceRow"><span class="price">${money(d.p)}</span>${d.was ? `<span class="was">$${d.was}</span>` : ''}${off ? `<span style="color:var(--green);font-size:12px">save $${(d.was - d.p).toFixed(2).replace(/\.00$/,'')}</span>` : ''}</div>
     <div class="forLine"><b>FOR:</b> ${d.for}</div>
