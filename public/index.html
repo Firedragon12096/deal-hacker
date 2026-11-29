@@ -369,13 +369,11 @@ footer{color:#5f4d8a;text-align:center;font-size:11px;padding:18px 10px 30px;lin
 
     <div class="panel open" id="panel-board">
       <h3>🏆 TOP HACKERS // HALL OF HACKERS</h3>
-      <div class="sub">One shared board for everyone who visits this site. Land a Top 10 score in Sequence Breach, Rhythm Breach or Exiled King and punch in your initials, arcade style.</div>
+      <div class="sub">One shared board for everyone who visits this site. Land a Top 10 score in Sequence Breach or Rhythm Breach and punch in your initials, arcade style.</div>
       <div class="sectionHead" style="font-size:13px">SEQUENCE BREACH — TOP 10</div>
       <div id="lbMemory"></div>
       <div class="sectionHead" style="font-size:13px">RHYTHM BREACH — TOP 10</div>
       <div id="lbRhythm"></div>
-      <div class="sectionHead" style="font-size:13px">EXILED KING — TOP 10</div>
-      <div id="lbExile"></div>
       <div id="lbForm">
         <div style="color:var(--gold);font-weight:900;letter-spacing:2px">★ NEW HIGH SCORE ★</div>
         <div class="sub" id="lbFormText"></div>
@@ -753,7 +751,6 @@ const GAMES = [
   {icon:'🎸', title:'RHYTHM BREACH', desc:'Tap falling packets at the firewall line.', panel:'panel-rhythm', cat:'tech'},
   {icon:'👆', title:'FREE JACK-IN', desc:'Free-tap lights and noises. No rules.', panel:'panel-free', cat:'feed'},
   {icon:'🌈', title:'SIGNAL LIGHT SHOW', desc:'Random jingle + flashing pads.', panel:'panel-lightshow', cat:'threads'},
-  {icon:'👑', title:'EXILED KING 3D', desc:'A young king, exiled to the wasteland. Summon allies, build, survive the waves.', panel:'panel-exile', cat:'gaming'},
   {icon:'🏆', title:'TOP HACKERS', desc:'The shared leaderboard. Compete.', panel:'panel-board', cat:'intel'}
 ];
 const gameGrid = document.getElementById('gameGrid');
@@ -968,7 +965,6 @@ function renderBoard(elId, rows){
 async function refreshBoards(){
   renderBoard('lbMemory', await fetchBoard('memory'));
   renderBoard('lbRhythm', await fetchBoard('rhythm'));
-  renderBoard('lbExile', await fetchBoard('exile'));
 }
 // Called ONLY at game end (memory: breach failed; rhythm: track finished).
 // Checks the current board for the mode first — fetchBoard returns the shared
