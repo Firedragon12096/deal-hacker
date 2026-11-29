@@ -661,20 +661,32 @@ function biggestSteal(){
 }
 function imgFallback(el){ if(!el.dataset.fb){ el.dataset.fb='1'; el.src='/art-fallback.jpg'; } else { el.style.display='none'; } }
 function dealImgTag(d){ return `<img class="dealImg" src="${d.img || '/art-fallback.jpg'}" alt="" loading="lazy" onerror="imgFallback(this)">`; }
+let spotTimer = null, spotIdx = 0, spotList = [];
 function renderSpotlight(){
   const el = document.getElementById('spotlight');
-  const s = biggestSteal();
-  if (!s){ el.style.display = 'none'; el.innerHTML = ''; return; }
-  const d = s.deal;
-  el.innerHTML = `<div class="spotTag">${s.off >= GOLD_MIN ? `👑 GOLDEN STEAL — ${s.off}% OFF` : `🚨 BIGGEST STEAL ON THE BOARD${s.off >= MEGA_MIN ? ' — 🔥 MEGA DEAL' : ''}`}</div>
+  const golds = DEALS.filter(d => isGold(d)).sort((a,b) => offPct(b) - offPct(a));
+  const bs = biggestSteal();
+  spotList = golds.length ? golds : (bs ? [bs.deal] : []);
+  if (spotTimer){ clearInterval(spotTimer); spotTimer = null; }
+  if (!spotList.length){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  const show = () => {
+    const d = spotList[spotIdx % spotList.length];
+    const off = offPct(d);
+    const gold = off !== null && off >= GOLD_MIN;
+    const multi = spotList.length > 1;
+    el.innerHTML = `<div class="spotTag">${gold ? `👑 GOLDEN STEAL — ${off}% OFF${multi ? ` · ${spotIdx % spotList.length + 1} OF ${spotList.length}` : ''}` : `🚨 BIGGEST STEAL ON THE BOARD${off >= MEGA_MIN ? ' — 🔥 MEGA DEAL' : ''}`}</div>
     ${dealImgTag(d)}
     <h3>${d.t}</h3>
-    <div class="priceRow"><span class="price">${money(d.p)}</span><span class="was">$${d.was}</span><span class="offBig">-${s.off}% OFF</span></div>
+    <div class="priceRow"><span class="price">${money(d.p)}</span><span class="was">$${d.was}</span><span class="offBig">-${off}% OFF</span></div>
     <div class="forLine"><b>FOR:</b> ${d.for}</div>
     <div class="storeLine">▸ at ${d.store} · ${d.type === 'ONLINE' ? 'ONLINE DEAL' : d.type}</div>
     ${d.url ? `<a class="dealLink" href="${d.url}" target="_blank" rel="noopener">VIEW DEAL →</a>` : ''}`;
-  el.classList.toggle('golden', s.off >= GOLD_MIN);
-  el.style.display = activeTab === 'feed' ? 'block' : 'none';
+    el.classList.toggle('golden', gold);
+    el.style.display = activeTab === 'feed' ? 'block' : 'none';
+    spotIdx++;
+  };
+  show();
+  if (spotList.length > 1) spotTimer = setInterval(show, 5000);
 }
 function dealCard(d){
   const off = offPct(d);
